@@ -1,0 +1,165 @@
+{
+    "defs": {},
+    "id": "bmc",
+    "type": "object",
+    "patternProperties": {},
+    "$schema": "https://json-schema.org/draft/2019-09/schema#",
+    "structs": {
+        "StructIdentifier": {
+            "type": "object",
+            "properties": {
+                "SystemId": {
+                    "allOf": [
+                        {
+                            "$ref": "base.json#/U8"
+                        },
+                        {
+                            "readOnly": true
+                        }
+                    ]
+                },
+                "ManagerId": {
+                    "allOf": [
+                        {
+                            "$ref": "base.json#/String"
+                        },
+                        {
+                            "readOnly": true
+                        }
+                    ]
+                },
+                "ChassisId": {
+                    "allOf": [
+                        {
+                            "$ref": "base.json#/String"
+                        },
+                        {
+                            "readOnly": true
+                        }
+                    ]
+                },
+                "Position": {
+                    "allOf": [
+                        {
+                            "$ref": "base.json#/String"
+                        },
+                        {
+                            "readOnly": true
+                        }
+                    ]
+                }
+            }
+        },
+        "AuthType": {
+            "type": "object",
+            "properties": {
+                "Local": {},
+                "ldap_auto_match": {},
+                "ldap_server1": {},
+                "ldap_server2": {},
+                "ldap_server3": {},
+                "ldap_server4": {},
+                "ldap_server5": {},
+                "ldap_server6": {},
+                "ldap_kerberos_sso": {},
+                "kerberos_server": {},
+                "sso_local": {},
+                "sso_ldap": {},
+                "auto_match": {}
+            }
+        },
+        "RmcpAuthAlgo": {
+            "type": "object",
+            "properties": {
+                "None": {},
+                "HmacSha1": {},
+                "HmacMd5": {},
+                "HmacSha2": {}
+            }
+        },
+        "SessionLogoutType": {
+            "type": "object",
+            "properties": {
+                "SessionLogout": {},
+                "SessionTimeout": {},
+                "SessionKickout": {},
+                "SessionRelogin": {},
+                "AccountConfigChange": {},
+                "BMCConfigChange": {}
+            }
+        },
+        "ExtraDataDict": {
+            "type": "object",
+            "properties": {
+                "key": {
+                    "allOf": [
+                        {
+                            "$ref": "base.json#/String"
+                        }
+                    ]
+                },
+                "value": {
+                    "allOf": [
+                        {
+                            "$ref": "base.json#/String"
+                        }
+                    ]
+                }
+            }
+        },
+        "CLISession": {
+            "type": "object",
+            "properties": {
+                "SessionId": {
+                    "allOf": [
+                        {
+                            "$ref": "base.json#/String"
+                        }
+                    ]
+                },
+                "Username": {
+                    "allOf": [
+                        {
+                            "$ref": "base.json#/String"
+                        }
+                    ]
+                },
+                "Ip": {
+                    "allOf": [
+                        {
+                            "$ref": "base.json#/String"
+                        }
+                    ]
+                },
+                "LoginTimeStr": {
+                    "allOf": [
+                        {
+                            "$ref": "base.json#/String"
+                        }
+                    ]
+                },
+                "Privilege": {
+                    "allOf": [
+                        {
+                            "$ref": "base.json#/String[]"
+                        }
+                    ]
+                },
+                "SessionType": {
+                    "allOf": [
+                        {
+                            "$ref": "base.json#/String"
+                        }
+                    ]
+                }
+            }
+        },
+        "OccupationMode": {
+            "type": "object",
+            "properties": {
+                "Shared": {},
+                "Exclusive": {}
+            }
+        }
+    }
+}

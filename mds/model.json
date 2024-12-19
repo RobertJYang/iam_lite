@@ -1,0 +1,684 @@
+{
+    "SessionService": {
+        "tableName": "t_session_service",
+        "path": "/bmc/kepler/SessionService/:SessionType",
+        "privilege": ["ReadOnly"],
+        "interfaces": {
+            "bmc.kepler.SessionService": {
+                "properties": {
+                    "SessionTimeout": {
+                        "privilege": {
+                            "read": ["ReadOnly"],
+                            "write": ["BasicSetting"]
+                        },
+                        "usage": [
+                            "PoweroffPer"
+                        ],
+                        "description": "会话超时时间(秒)"
+                    },
+                    "SessionMode": {
+                        "privilege": {
+                            "read": ["ReadOnly"],
+                            "write": ["BasicSetting"]
+                        },
+                        "default": 1
+                    },
+                    "SessionMaxCount": {
+                        "privilege": {
+                            "read": ["ReadOnly"],
+                            "write": ["BasicSetting"]
+                        },
+                        "usage": [
+                            "PoweroffPer"
+                        ],
+                        "description": "会话最大连接数"
+                    }
+                }
+            }
+        },
+        "properties": {
+            "SessionType": {
+                "baseType": "Enum",
+                "$ref": "types.json#/defs/SessionType",
+                "primaryKey": true,
+                "usage": [
+                    "PoweroffPer"
+                ]
+            },
+            "SessionModeDB": {
+                "baseType": "Enum",
+                "$ref": "types.json#/defs/OccupationMode",
+                "usage": [
+                    "PoweroffPer"
+                ],
+                "description": " 会话占用模式"
+            }
+        }
+    },
+    "Session": {
+        "path": "/bmc/kepler/SessionService/Sessions/:SessionId",
+        "privilege": ["ConfigureSelf"],
+        "interfaces": {
+            "bmc.kepler.SessionService.Session": {
+                "properties": {
+                    "ClientOriginIPAddress": {
+                        "privilege": {
+                            "read": ["ConfigureSelf"],
+                            "write": ["UserMgmt"]
+                        }
+                    },
+                    "CreatedTime": {
+                        "privilege": {
+                            "read": ["ConfigureSelf"],
+                            "write": ["UserMgmt"]
+                        }
+                    },
+                    "SessionId": {
+                        "privilege": {
+                            "read": ["ConfigureSelf"],
+                            "write": ["UserMgmt"]
+                        }
+                    },
+                    "OemSessionType": {
+                        "privilege": {
+                            "read": ["ConfigureSelf"],
+                            "write": ["UserMgmt"]
+                        }
+                    },
+                    "AccountPassword": {
+                        "privilege": {
+                            "read": ["ConfigureSelf"],
+                            "write": ["UserMgmt"]
+                        }
+                    },
+                    "SessionType": {
+                        "privilege": {
+                            "read": ["ConfigureSelf"],
+                            "write": ["UserMgmt"]
+                        }
+                    },
+                    "UserName": {
+                        "privilege": {
+                            "read": ["ConfigureSelf"],
+                            "write": ["UserMgmt"]
+                        }
+                    },
+                    "LastLoginIp": {
+                        "privilege": {
+                            "read": ["ConfigureSelf"],
+                            "write": ["UserMgmt"]
+                        }
+                    },
+                    "LastLoginTime": {
+                        "privilege": {
+                            "read": ["ConfigureSelf"],
+                            "write": ["UserMgmt"]
+                        }
+                    },
+                    "AuthType": {
+                        "privilege": {
+                            "read": ["ConfigureSelf"],
+                            "write": ["UserMgmt"]
+                        }
+                    },
+                    "Role": {
+                        "privilege": {
+                            "read": ["ConfigureSelf"],
+                            "write": ["UserMgmt"]
+                        }
+                    },
+                    "Privileges": {
+                        "privilege": {
+                            "read": ["ConfigureSelf"],
+                            "write": ["UserMgmt"]
+                        }
+                    },
+                    "AccountId": {
+                        "privilege": {
+                            "read": ["ConfigureSelf"],
+                            "write": ["UserMgmt"]
+                        }
+                    },
+                    "BrowserType": {
+                        "privilege": {
+                            "read": ["ConfigureSelf"],
+                            "write": ["UserMgmt"]
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "Authentication": {
+        "tableName": "t_authentication",
+        "path": "/bmc/kepler/AccountService/Authentication",
+        "privilege": ["ReadOnly"],
+        "interfaces": {
+            "bmc.kepler.AccountService.Authentication": {
+                "properties": {
+                    "AccountLockoutDuration": {
+                        "privilege": {
+                            "read": ["ReadOnly"],
+                            "write": ["SecurityMgmt"]
+                        },
+                        "usage": [
+                            "PoweroffPer"
+                        ],
+                        "default": 300
+                    },
+                    "AccountLockoutThreshold": {
+                        "privilege": {
+                            "read": ["ReadOnly"],
+                            "write": ["SecurityMgmt"]
+                        },
+                        "usage": [
+                            "PoweroffPer"
+                        ],
+                        "default": 5
+                    }
+                }
+            },
+            "bmc.kepler.AccountService.Authentication.RMCP": {}
+        },
+        "properties": {
+            "DoubleCertificationEnable": {
+                "baseType": "Boolean",
+                "default": false,
+                "usage": [
+                    "PoweroffPer"
+                ],
+                "description": "双向认证使能"
+            },
+            "CertificateAuthenticationEnable": {
+                "baseType": "Boolean",
+                "default": false,
+                "usage": [
+                    "PoweroffPer"
+                ],
+                "description": "证书认证使能"
+            },
+            "Id": {
+                "baseType": "U8",
+                "primaryKey": true,
+                "usage": [
+                    "PoweroffPer"
+                ],
+                "description": "因持久化需要而添加，无实际作用，Authentication仅有一条数据"
+            }
+        }
+    },
+    "Sessions": {
+        "path": "/bmc/kepler/SessionService/Sessions",
+        "privilege": ["ReadOnly"],
+        "interfaces": {
+            "bmc.kepler.SessionService.Sessions": {}
+        }
+    },
+    "LDAP": {
+        "tableName": "t_ldap",
+        "path": "/bmc/kepler/AccountService/LDAP",
+        "privilege": ["ReadOnly"],
+        "interfaces": {
+            "bmc.kepler.AccountService.LDAP": {
+                "properties": {
+                    "Enabled": {
+                        "privilege": {
+                            "read": ["ReadOnly"],
+                            "write": ["UserMgmt"]
+                        },
+                        "default": true,
+                        "usage": [
+                            "PoweroffPer"
+                        ],
+                        "description": "LDAP使能"
+                    }
+                }
+            }
+        },
+        "properties": {
+            "Id": {
+                "baseType": "S32",
+                "primaryKey": true,
+                "usage": [
+                    "PoweroffPer"
+                ],
+                "description": "持久化ID，全局唯一，因持久化需要而添加，无实际作用"
+            }
+        }
+    },
+    "LDAPController": {
+        "tableName": "t_ldap_controller",
+        "path": "/bmc/kepler/AccountService/LDAP/LDAPController/:ControllerId",
+        "privilege": ["ReadOnly"],
+        "interfaces": {
+            "bmc.kepler.AccountService.LDAP.LDAPController": {
+                "properties": {
+                    "Enabled": {
+                        "privilege": {
+                            "read": ["ReadOnly"],
+                            "write": ["UserMgmt"]
+                        },
+                        "default": true,
+                        "usage": [
+                            "PoweroffPer"
+                        ],
+                        "description": "LDAP域控制器使能"
+                    },
+                    "HostAddr": {
+                        "privilege": {
+                            "read": ["ReadOnly"],
+                            "write": ["UserMgmt"]
+                        },
+                        "notAllowNull": true,
+                        "usage": [
+                            "PoweroffPer"
+                        ],
+                        "description": "LDAP服务器地址"
+                    },
+                    "Port": {
+                        "privilege": {
+                            "read": ["ReadOnly"],
+                            "write": ["UserMgmt"]
+                        },
+                        "default": 636,
+                        "usage": [
+                            "PoweroffPer"
+                        ],
+                        "description": "LDAPS端口"
+                    },
+                    "UserDomain": {
+                        "privilege": {
+                            "read": ["ReadOnly"],
+                            "write": ["UserMgmt"]
+                        },
+                        "notAllowNull": true,
+                        "usage": [
+                            "PoweroffPer"
+                        ],
+                        "description": "LDAP服务域名"
+                    },
+                    "Folder": {
+                        "privilege": {
+                            "read": ["ReadOnly"],
+                            "write": ["UserMgmt"]
+                        },
+                        "notAllowNull": true,
+                        "usage": [
+                            "PoweroffPer"
+                        ],
+                        "description": "用户应用文件夹"
+                    },
+                    "BindDN": {
+                        "privilege": {
+                            "read": ["ReadOnly"],
+                            "write": ["UserMgmt"]
+                        },
+                        "notAllowNull": true,
+                        "usage": [
+                            "PoweroffPer"
+                        ],
+                        "description": "代理用户"
+                    },
+                    "CertVerifyEnabled": {
+                        "privilege": {
+                            "read": ["ReadOnly"],
+                            "write": ["UserMgmt"]
+                        },
+                        "default": true,
+                        "usage": [
+                            "PoweroffPer"
+                        ],
+                        "description": "证书校验使能"
+                    },
+                    "CertVerifyLevel": {
+                        "privilege": {
+                            "read": ["ReadOnly"],
+                            "write": ["UserMgmt"]
+                        },
+                        "default": 2,
+                        "usage": [
+                            "PoweroffPer"
+                        ],
+                        "description": "证书校验级别, 2-Demand，3-Allow"
+                    }
+                }
+            }
+        },
+        "properties": {
+            "Id": {
+                "baseType": "U32",
+                "primaryKey": true,
+                "usage": [
+                    "PoweroffPer"
+                ],
+                "description": "主键，LDAP域控制器ID"
+            },
+            "LdapVer": {
+                "baseType": "U8",
+                "default": 3,
+                "usage": [
+                    "PoweroffPer"
+                ],
+                "description": "LDAP版本，默认固定为3"
+            },
+            "BaseDN": {
+                "baseType": "String",
+                "notAllowNull": true,
+                "usage": [
+                    "PoweroffPer"
+                ],
+                "description": "基准目录（和Folder值一样）"
+            },
+            "BindDNPsw": {
+                "baseType": "String",
+                "notAllowNull": true,
+                "usage": [
+                    "PoweroffPer"
+                ],
+                "sensitive": true,
+                "description": "代理用户密码"
+            },
+            "Scope": {
+                "baseType": "String",
+                "default": "sub",
+                "usage": [
+                    "PoweroffPer"
+                ],
+                "description": "Scope，默认固定为sub"
+            },
+            "TimeLimit": {
+                "baseType": "S32",
+                "default": 2,
+                "usage": [
+                    "PoweroffPer"
+                ],
+                "description": "LDAP连接时间限制，默认固定为2"
+            },
+            "BindTimeLimit": {
+                "baseType": "S32",
+                "default": 2,
+                "usage": [
+                    "PoweroffPer"
+                ],
+                "description": "LDAP绑定时间限制，默认固定为2"
+            },
+            "CRLVerificationEnable": {
+                "baseType": "Boolean",
+                "default": false,
+                "usage": [
+                    "PoweroffPer"
+                ],
+                "description": "证书吊销列表验证使能"
+            }
+        }
+    },
+    "Kerberos": {
+        "tableName": "t_kerberos",
+        "path": "/bmc/kepler/AccountService/Kerberos",
+        "privilege": ["ReadOnly"],
+        "interfaces": {
+            "bmc.kepler.AccountService.Kerberos": {
+                "properties": {
+                    "Enabled": {
+                        "privilege": {
+                            "read": ["ReadOnly"],
+                            "write": ["UserMgmt"]
+                        },
+                        "default": true,
+                        "usage": [
+                            "PoweroffPer"
+                        ],
+                        "description": "Kerberos使能"
+                    },
+                    "Address": {
+                        "privilege": {
+                            "read": ["ReadOnly"],
+                            "write": ["UserMgmt"]
+                        },
+                        "usage": [
+                            "PoweroffPer"
+                        ],
+                        "description": "Kerberos服务器地址"
+                    },
+                    "Port": {
+                        "privilege": {
+                            "read": ["ReadOnly"],
+                            "write": ["UserMgmt"]
+                        },
+                        "usage": [
+                            "PoweroffPer"
+                        ],
+                        "description": "Kerberos端口"
+                    },
+                    "Realm": {
+                        "privilege": {
+                            "read": ["ReadOnly"],
+                            "write": ["UserMgmt"]
+                        },
+                        "usage": [
+                            "PoweroffPer"
+                        ],
+                        "description": "Kerberos领域"
+                    }
+                }
+            }
+        },
+        "properties": {
+            "Id": {
+                "baseType": "U8",
+                "primaryKey": true,
+                "usage": [
+                    "PoweroffPer"
+                ],
+                "description": "持久化ID，全局唯一，因持久化需要而添加，无实际作用"
+            }
+        }
+    },
+    "RemoteGroups": {
+        "path": "/bmc/kepler/AccountService/RemoteGroups",
+        "privilege": ["UserMgmt"],
+        "interfaces": {
+            "bmc.kepler.AccountService.RemoteGroups": {
+                "properties": {}
+            }
+        }
+    },
+    "RemoteGroup": {
+        "tableName": "t_remote_group",
+        "path": "/bmc/kepler/AccountService/RemoteGroups/:Id",
+        "privilege": ["ReadOnly"],
+        "interfaces": {
+            "bmc.kepler.AccountService.RemoteGroup": {
+                "properties": {
+                    "GroupType": {
+                        "privilege": {
+                            "read": ["ReadOnly"],
+                            "write": ["UserMgmt"]
+                        },
+                        "baseType": "U8",
+                        "usage": [
+                            "PoweroffPer"
+                        ],
+                        "description": "用户组类型"
+                    },
+                    "ControllerId": {
+                        "privilege": {
+                            "read": ["ReadOnly"],
+                            "write": ["UserMgmt"]
+                        },
+                        "baseType": "U8",
+                        "usage": [
+                            "PoweroffPer"
+                        ],
+                        "description": "域控制器ID-外键"
+                    },
+                    "SID": {
+                        "privilege": {
+                            "read": ["ReadOnly"],
+                            "write": ["UserMgmt"]
+                        },
+                        "baseType": "String",
+                        "notAllowNull": true,
+                        "usage": [
+                            "PoweroffPer"
+                        ],
+                        "description": "SID，用于krb组"
+                    },
+                    "Name": {
+                        "privilege": {
+                            "read": ["ReadOnly"],
+                            "write": ["UserMgmt"]
+                        },
+                        "baseType": "String",
+                        "notAllowNull": true,
+                        "usage": [
+                            "PoweroffPer"
+                        ],
+                        "description": "用户组名"
+                    },
+                    "UserRoleId": {
+                        "privilege": {
+                            "read": ["ReadOnly"],
+                            "write": ["UserMgmt"]
+                        },
+                        "baseType": "U8",
+                        "notAllowNull": true,
+                        "usage": [
+                            "PoweroffPer"
+                        ],
+                        "description": "组角色，2-8与BMC内角色匹配"
+                    },
+                    "Folder": {
+                        "privilege": {
+                            "read": ["ReadOnly"],
+                            "write": ["UserMgmt"]
+                        },
+                        "baseType": "String",
+                        "notAllowNull": false,
+                        "usage": [
+                            "PoweroffPer"
+                        ],
+                        "description": "组应用文件夹"
+                    },
+                    "PermitRuleIds": {
+                        "privilege": {
+                            "read": ["ReadOnly"],
+                            "write": ["UserMgmt"]
+                        },
+                        "default": []
+                    },
+                    "LoginInterface": {
+                        "privilege": {
+                            "read": ["ReadOnly"],
+                            "write": ["UserMgmt"]
+                        },
+                        "default": ""
+                    }
+                }
+            }
+        },
+        "properties": {
+            "Id": {
+                "baseType": "U32",
+                "primaryKey": true,
+                "usage": [
+                    "PoweroffPer"
+                ],
+                "description": "主键，远程认证组ID"
+            },
+            "ControllerInnerId": {
+                "baseType": "U32",
+                "primaryKey": true,
+                "usage": [
+                    "PoweroffPer"
+                ],
+                "description": "每个控制器中的组序号"
+            },
+            "Domain": {
+                "baseType": "String",
+                "notAllowNull": false,
+                "usage": [
+                    "PoweroffPer"
+                ],
+                "description": "组域，当前未见使用，先保留避免问题，默认NULL"
+            },
+            "Privilege": {
+                "baseType": "U8",
+                "notAllowNull": false,
+                "usage": [
+                    "PoweroffPer"
+                ],
+                "description": "组权限，0-DEFAULT,2-USER,3-OPERATOR,4-ADMIN,15-NO_ACCESS"
+            },
+            "PrivilegeMask": {
+                "baseType": "U32",
+                "notAllowNull": false,
+                "usage": [
+                    "PoweroffPer"
+                ],
+                "description": "组权限掩码，当前未见使用，先保留避免问题，默认 0xffffffff"
+            },
+            "PermitRuleIdsDB": {
+                "baseType": "U8",
+                "notAllowNull": false,
+                "usage": [
+                    "PoweroffPer"
+                ],
+                "description": "组登录规则，规则1-1，规则2-2，规则3-4，组装规则0~7，在资源树上以string[]存储"
+            },
+            "LoginInterfaceDB": {
+                "baseType": "U8",
+                "notAllowNull": false,
+                "usage": [
+                    "PoweroffPer"
+                ],
+                "description": "组登录接口，默认10001001全开启（0-web，3-ssh，7-redfish）"
+            }
+        }
+    },
+    "CertificateAuthentication": {
+        "tableName": "t_certificate_authentication",
+        "path": "/bmc/kepler/AccountService/CertificateAuthentication",
+        "privilege": ["ReadOnly"],
+        "interfaces": {
+            "bmc.kepler.AccountService.CertificateAuthentication": {
+                "properties": {
+                    "Enabled": {
+                        "privilege": {
+                            "read": ["ReadOnly"],
+                            "write": ["UserMgmt"]
+                        },
+                        "baseType": "Boolean",
+                        "default": false,
+                        "usage": [
+                            "PoweroffPer"
+                        ],
+                        "description": "双因素认证使能"
+                    },
+                    "OCSPEnabled": {
+                        "privilege": {
+                            "read": ["ReadOnly"],
+                            "write": ["UserMgmt"]
+                        },
+                        "baseType": "Boolean",
+                        "default": false,
+                        "usage": [
+                            "PoweroffPer"
+                        ],
+                        "description": "联机证书状态检查使能"
+                    }
+                }
+            }
+        },
+        "properties": {
+            "Id": {
+                "baseType": "U8",
+                "primaryKey": true,
+                "usage": [
+                    "PoweroffPer"
+                ],
+                "description": "因持久化需要而添加，无实际作用，CertificateAuthentication仅有一条数据"
+            }
+        }
+    }
+}
