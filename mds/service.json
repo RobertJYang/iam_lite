@@ -1,0 +1,196 @@
+{
+    "name": "iam",
+    "version": "1.0.0",
+    "type": "application",
+    "deployConfig": "security.service",
+    "author": "Huawei",
+    "license": "Mulan PSL v2",
+    "description": "Identity and Access Management Module",
+    "dependencies": {
+        "test": [
+            {
+                "conan": "persistence/[>=1.60.0]"
+            },
+            {
+                "conan": "ipmi_core/[>=1.60.0]"
+            },
+            {
+                "conan": "maca/[>=1.50.0]"
+            },
+            {
+                "conan": "rmcpd/[>=1.60.1]"
+            },
+            {
+                "conan": "key_mgmt/[>=1.26.0]"
+            },
+            {
+                "conan": "mdb_interface/[>=1.60.14]"
+            },
+            {
+                "conan": "libsoc_adapter/[>=1.60.0]"
+            },
+            {
+                "conan": "lsnmp/[>=1.20.0]"
+            },
+            {
+                "conan": "hwproxy/[>=0.0.1]"
+            },
+            {
+                "conan": "hwdiscovery/[>=1.0.1]"
+            },
+            {
+                "conan": "bmc_network/[>=0.0.1]"
+            },
+            {
+                "conan": "event/[>=1.0.0]"
+            },
+            {
+                "conan": "frudata/[>=1.0.0]"
+            },
+            {
+                "conan": "account/[>=1.0.0]"
+            }
+        ],
+        "build": [
+            {
+                "conan": "libmc4lua/[>=1.60.0]"
+            },
+            {
+                "conan": "libiam/[>=1.0.2]"
+            }
+        ]
+    },
+    "required": [
+        {
+            "path": "*",
+            "interface": "bmc.kepler.Managers.Security.TlsConfig.CipherSuit",
+            "properties":{}
+        },
+        {
+            "path": "*",
+            "interface": "bmc.kepler.Managers.FileTransfer",
+            "properties":{}
+        },
+        {
+            "path": "*",
+            "interface": "bmc.kepler.TaskService.Task",
+            "properties":{}
+        },
+        {
+            "path": "*",
+            "interface": "bmc.kepler.Managers.EthernetInterfaces.Ipv4",
+            "properties":{}
+        },
+        {
+            "path": "*",
+            "interface": "bmc.kepler.Managers.EthernetInterfaces.Ipv6",
+            "properties":{}
+        },
+        {
+            "path": "*",
+            "interface": "bmc.kepler.Systems.Events",
+            "properties":{}
+        },
+        {
+            "path": "*",
+            "interface": "bmc.kepler.IpmiCore",
+            "properties": {
+                "ChannelAccesses": ["subscribe"]
+            }
+        },
+        {
+            "path": "*",
+            "interface": "bmc.kepler.Managers.EthernetInterfaces",
+            "properties":{}
+        },
+        {
+            "path": "*",
+            "interface": "bmc.kepler.CertificateService.Certificate.Account",
+            "properties":{}
+        },
+        {
+            "path": "*",
+            "interface": "bmc.kepler.CertificateService.CA",
+            "properties":{}
+        },
+        {
+            "path": "*",
+            "interface": "bmc.kepler.CertificateService.Certificate",
+            "properties":{}
+        },
+        {
+            "path": "*",
+            "interface": "bmc.kepler.CertificateService",
+            "properties":{}
+        },
+        {
+            "path": "*",
+            "interface": "bmc.kepler.Systems.FruCtrl",
+            "properties": {
+                "PowerState": ["subscribe"],
+                "SysResetDetected": ["subscribe"]
+            },
+            "description": "Fructrl接口, 用于获取上下电状态及配置"
+        },
+        {
+            "path": "/bmc/kepler/AccountService/Accounts",
+            "interface": "bmc.kepler.AccountService.ManagerAccounts",
+            "properties": {},
+            "description": "用户管理接口"
+        },
+        {
+            "path": "*",
+            "interface": "bmc.kepler.AccountService.ManagerAccount",
+            "properties": {
+                "UserName": ["subscribe"],
+                "RoleId": ["subscribe"],
+                "LastLoginIP": ["subscribe"],
+                "LastLoginTime": ["subscribe"],
+                "Privileges": ["subscribe"],
+                "Enabled": ["subscribe"],
+                "Locked": ["subscribe"],
+                "LoginInterface": ["subscribe"]
+            },
+            "description": "用户接口，用于缓存用户信息"
+        },
+        {
+            "path": "/bmc/kepler/AccountService",
+            "interface": "bmc.kepler.AccountService",
+            "properties": {
+                "HostUserManagementEnabled": ["subscribe"]                
+            },
+            "description": "用户服务接口，用于缓存用户相关配置信息"
+        },
+        {
+            "path": "*",
+            "interface": "bmc.kepler.AccountService.Role",
+            "properties": {
+                "RolePrivilege": ["subscribe"]
+            },
+            "description": "角色接口，用于角色相关配置信息"
+        },
+        {
+            "path": "*",
+            "interface": "bmc.kepler.AccountService.Rule",
+            "properties": {
+                "Enabled": ["subscribe"],
+                "IpRule": ["subscribe"],
+                "MacRule": ["subscribe"],
+                "TimeRule": ["subscribe"]
+            },
+            "description": "登录规则接口，用于角色相关配置信息"
+        },
+        {
+            "path": "/bmc/kepler/AccountService/LocalAccountAuthN",
+            "interface": "bmc.kepler.AccountService.LocalAccountAuthN",
+            "properties": {},
+            "description": "本地用户认证接口，用于实现认证调用"
+        },
+        {
+            "path": "*",
+            "interface": "bmc.kepler.MicroComponent.ConfigManage",
+            "properties": {},
+            "description": "支持对account组件的配置兼容性管理"
+        }
+    ]
+}

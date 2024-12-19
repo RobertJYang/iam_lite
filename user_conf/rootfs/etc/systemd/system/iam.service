@@ -1,0 +1,21 @@
+[Unit]
+Description=iam service
+After=key_mgmt.service
+Requires=dbus.service key_mgmt.service
+
+[Service]
+User=root
+Restart=always
+RestartSec=1
+StartLimitInterval=0
+EnvironmentFile=/dev/shm/dbus/.dbus
+Environment="ROOT_DIR="
+Environment="PROJECT_DIR="
+WorkingDirectory=/opt/bmc/apps/iam
+ExecStartPre=/bin/sleep 1.5
+ExecStart=bash -c 'exec -a iam /opt/bmc/skynet/skynet /opt/bmc/apps/iam/config.cfg'
+KillMode=process
+MemoryLimit=512M
+
+[Install]
+WantedBy=multi-user.target
