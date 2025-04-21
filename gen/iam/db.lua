@@ -22,6 +22,8 @@ local def_types = require 'class.types.types'
 ---@class AuthenticationTable: Table
 ---@field AccountLockoutDuration FieldBase
 ---@field AccountLockoutThreshold FieldBase
+---@field AccountLockoutCounterResetAfter FieldBase
+---@field LocalAccountAuth FieldBase
 ---@field DoubleCertificationEnable FieldBase
 ---@field CertificateAuthenticationEnable FieldBase
 ---@field Id FieldBase
@@ -108,11 +110,14 @@ function IamDBDatabase.new(path, datas)
             :default(300),
         AccountLockoutThreshold = Col.IntegerField():cid(2):persistence_key('protect_power_off'):null():max_length(32)
             :default(5),
-        DoubleCertificationEnable = Col.BooleandField():cid(3):persistence_key('protect_power_off'):null()
+        AccountLockoutCounterResetAfter = Col.IntegerField():cid(3):persistence_key('protect_power_off'):null()
+            :max_length(32):default(300),
+        LocalAccountAuth = Col.TextField():cid(4):persistence_key('protect_power_off'):null():default('\'LocalFirst\''),
+        DoubleCertificationEnable = Col.BooleandField():cid(5):persistence_key('protect_power_off'):null()
             :default(false),
-        CertificateAuthenticationEnable = Col.BooleandField():cid(4):persistence_key('protect_power_off'):null()
+        CertificateAuthenticationEnable = Col.BooleandField():cid(6):persistence_key('protect_power_off'):null()
             :default(false),
-        Id = Col.IntegerField():cid(5):primary_key():persistence_key('protect_power_off'):max_length(8)
+        Id = Col.IntegerField():cid(7):primary_key():persistence_key('protect_power_off'):max_length(8)
     }):create_if_not_exist(datas and datas['t_authentication'])
     obj.LDAP = db:Table('t_ldap', {
         Enabled = Col.BooleandField():cid(1):persistence_key('protect_power_off'):null():default(true),

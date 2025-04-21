@@ -175,6 +175,26 @@
                             "PoweroffPer"
                         ],
                         "default": 5
+                    },
+                    "AccountLockoutCounterResetAfter": {
+                        "privilege": {
+                            "read": ["ReadOnly"],
+                            "write": ["SecurityMgmt"]
+                        },
+                        "usage": [
+                            "PoweroffPer"
+                        ],
+                        "default": 300
+                    },
+                    "LocalAccountAuth": {
+                        "privilege": {
+                            "read": ["ReadOnly"],
+                            "write": ["SecurityMgmt"]
+                        },
+                        "usage": [
+                            "PoweroffPer"
+                        ],
+                        "default": "LocalFirst"
                     }
                 }
             },

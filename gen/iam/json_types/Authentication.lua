@@ -58,6 +58,111 @@ EAuthType.auto_match = EAuthType.new(255)
 
 Authentication.AuthType = EAuthType
 
+---@class Authentication.LocalAccountAuth
+---@field LocalAccountAuth string
+local TLocalAccountAuth = {}
+TLocalAccountAuth.__index = TLocalAccountAuth
+TLocalAccountAuth.group = {}
+
+local function TLocalAccountAuth_from_obj(obj)
+    return setmetatable(obj, TLocalAccountAuth)
+end
+
+function TLocalAccountAuth.new(LocalAccountAuth)
+    return TLocalAccountAuth_from_obj({LocalAccountAuth = LocalAccountAuth or [=[LocalFirst]=]})
+end
+---@param obj Authentication.LocalAccountAuth
+function TLocalAccountAuth:init_from_obj(obj)
+    self.LocalAccountAuth = obj.LocalAccountAuth or [=[LocalFirst]=]
+end
+
+function TLocalAccountAuth:remove_error_props(errs, obj)
+    utils.remove_obj_error_property(obj, errs, TLocalAccountAuth.group)
+end
+
+TLocalAccountAuth.from_obj = TLocalAccountAuth_from_obj
+
+TLocalAccountAuth.proto_property = {'LocalAccountAuth'}
+
+TLocalAccountAuth.default = {''}
+
+TLocalAccountAuth.struct = {{name = 'LocalAccountAuth', is_array = false, struct = nil}}
+
+function TLocalAccountAuth:validate(prefix, errs, need_convert)
+    prefix = prefix or ''
+
+    validate.Optional(prefix .. 'LocalAccountAuth', self.LocalAccountAuth, 'string', false, errs, need_convert)
+
+    if self.LocalAccountAuth ~= nil then
+        validate.Enum(prefix .. 'LocalAccountAuth', self.LocalAccountAuth, '',
+            {'Disabled', 'Enabled', 'Fallback', 'LocalFirst'}, errs, need_convert)
+    end
+
+    TLocalAccountAuth:remove_error_props(errs, self)
+    validate.CheckUnknowProperty(self, TLocalAccountAuth.proto_property, errs, need_convert)
+    return self
+end
+
+function TLocalAccountAuth:unpack(_)
+    return self.LocalAccountAuth
+end
+
+Authentication.LocalAccountAuth = TLocalAccountAuth
+
+---@class Authentication.AccountLockoutCounterResetAfter
+---@field AccountLockoutCounterResetAfter integer
+local TAccountLockoutCounterResetAfter = {}
+TAccountLockoutCounterResetAfter.__index = TAccountLockoutCounterResetAfter
+TAccountLockoutCounterResetAfter.group = {}
+
+local function TAccountLockoutCounterResetAfter_from_obj(obj)
+    return setmetatable(obj, TAccountLockoutCounterResetAfter)
+end
+
+function TAccountLockoutCounterResetAfter.new(AccountLockoutCounterResetAfter)
+    return TAccountLockoutCounterResetAfter_from_obj({
+        AccountLockoutCounterResetAfter = AccountLockoutCounterResetAfter or 300
+    })
+end
+---@param obj Authentication.AccountLockoutCounterResetAfter
+function TAccountLockoutCounterResetAfter:init_from_obj(obj)
+    self.AccountLockoutCounterResetAfter = obj.AccountLockoutCounterResetAfter or 300
+end
+
+function TAccountLockoutCounterResetAfter:remove_error_props(errs, obj)
+    utils.remove_obj_error_property(obj, errs, TAccountLockoutCounterResetAfter.group)
+end
+
+TAccountLockoutCounterResetAfter.from_obj = TAccountLockoutCounterResetAfter_from_obj
+
+TAccountLockoutCounterResetAfter.proto_property = {'AccountLockoutCounterResetAfter'}
+
+TAccountLockoutCounterResetAfter.default = {0}
+
+TAccountLockoutCounterResetAfter.struct = {{name = 'AccountLockoutCounterResetAfter', is_array = false, struct = nil}}
+
+function TAccountLockoutCounterResetAfter:validate(prefix, errs, need_convert)
+    prefix = prefix or ''
+
+    validate.Optional(prefix .. 'AccountLockoutCounterResetAfter', self.AccountLockoutCounterResetAfter, 'int32', false,
+        errs, need_convert)
+
+    if self.AccountLockoutCounterResetAfter ~= nil then
+        validate.ranges(prefix .. 'AccountLockoutCounterResetAfter', self.AccountLockoutCounterResetAfter, 0, 1800,
+            errs, need_convert)
+    end
+
+    TAccountLockoutCounterResetAfter:remove_error_props(errs, self)
+    validate.CheckUnknowProperty(self, TAccountLockoutCounterResetAfter.proto_property, errs, need_convert)
+    return self
+end
+
+function TAccountLockoutCounterResetAfter:unpack(_)
+    return self.AccountLockoutCounterResetAfter
+end
+
+Authentication.AccountLockoutCounterResetAfter = TAccountLockoutCounterResetAfter
+
 ---@class Authentication.AccountLockoutThreshold
 ---@field AccountLockoutThreshold integer
 local TAccountLockoutThreshold = {}
@@ -334,7 +439,9 @@ Authentication.AuthenticateRsp = TAuthenticateRsp
 
 Authentication.interface = mdb.register_interface('bmc.kepler.AccountService.Authentication', {
     AccountLockoutDuration = {'i', {'EMIT_CHANGE'}, false, 300, false},
-    AccountLockoutThreshold = {'i', {'EMIT_CHANGE'}, false, 5, false}
+    AccountLockoutThreshold = {'i', {'EMIT_CHANGE'}, false, 5, false},
+    AccountLockoutCounterResetAfter = {'i', {}, false, 300, false},
+    LocalAccountAuth = {'s', {}, false, 'LocalFirst', false}
 }, {Authenticate = {'a{ss}says', 'iasya{ss}', TAuthenticateReq, TAuthenticateRsp}}, {})
 
 return Authentication

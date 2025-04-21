@@ -13,6 +13,9 @@ require 'skynet.manager'
 local log = require 'mc.logging'
 local utils = require 'mc.utils'
 local test_common = require 'test_common.utils'
+local iam_enum = require 'class.types.types'
+local mc_context = require 'mc.context'
+local bus
 
 local function prepare_test_data()
     local test_data_dir = skynet.getenv('TEST_DATA_DIR')
@@ -37,20 +40,22 @@ end
 
 local function test_iam()
     log:info('================ test start ================')
-    local ok,token,csrf_token,session_id =pcall(bus.call,bus,'bmc.kepler.iam','/bmc/kepler/SessionService/Sessions',
-        'bmc.kepler.SessionService.Sessions', 'NewSession', 'a{ss}sayyssa{ss}',context.new(),
-        'Administrator','Admin@9000',iam_enum.SessionType.GUI:value(),'LocaliBMC',{})
+    local _, token, _, session_id = pcall(bus.call, bus, 'bmc.kepler.iam',
+        '/bmc/kepler/SessionService/Sessions',
+        'bmc.kepler.SessionService.Sessions', 'NewSession', 'a{ss}sayyssa{ss}', mc_context.new(),
+        'Administrator','Admin@9000', iam_enum.SessionType.GUI:value(), 'LocaliBMC', '127.0.0.1', {})
     log:notice(token)
     log:notice(session_id)
     skynet.sleep(2000)
-    local ok1,session_id1
     log:info('================ test complete ================')
 end
 
 skynet.start(function()
     clear_test_data(false)
     prepare_test_data()
-    test_common.dbus_launch()
+    bus = test_common.dbus_launch()
+    skynet.uniqueservice('persistence/service/main')
+    skynet.uniqueservice('account/service/main')
     skynet.uniqueservice('main')
     skynet.fork(function()
         local ok, err = pcall(test_iam)
