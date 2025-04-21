@@ -371,6 +371,29 @@ local Authentication = {
                 ['usage'] = {'PoweroffPer'},
                 ['privilege'] = {['read'] = {'ReadOnly'}, ['write'] = {'SecurityMgmt'}},
                 ['validator'] = authentication_intf_types.AccountLockoutThreshold
+            },
+            ['AccountLockoutCounterResetAfter'] = {
+                ['baseType'] = 'S32',
+                ['readOnly'] = false,
+                ['default'] = 300,
+                ['minimum'] = 0,
+                ['maximum'] = 1800,
+                ['options'] = {['emitsChangedSignal'] = 'false'},
+                ['description'] = '账户上次登录失败与重置锁定阈值计数间的时间间隔,单位为秒',
+                ['usage'] = {'PoweroffPer'},
+                ['privilege'] = {['read'] = {'ReadOnly'}, ['write'] = {'SecurityMgmt'}},
+                ['validator'] = authentication_intf_types.AccountLockoutCounterResetAfter
+            },
+            ['LocalAccountAuth'] = {
+                ['baseType'] = 'String',
+                ['readOnly'] = false,
+                ['default'] = 'LocalFirst',
+                ['enum'] = {'Disabled', 'Enabled', 'Fallback', 'LocalFirst'},
+                ['options'] = {['emitsChangedSignal'] = 'false'},
+                ['description'] = '指示如何使用账户服务中的账户集合作为身份验证的一部分',
+                ['usage'] = {'PoweroffPer'},
+                ['privilege'] = {['read'] = {'ReadOnly'}, ['write'] = {'SecurityMgmt'}},
+                ['validator'] = authentication_intf_types.LocalAccountAuth
             }
         },
         ['bmc.kepler.AccountService.Authentication.RMCP'] = {},
@@ -469,12 +492,22 @@ local Authentication = {
     ['mdb_classes'] = mdb.get_class_obj('/bmc/kepler/AccountService/Authentication'),
     ['new_mdb_objects'] = mdb.new_objects_builder({
         ['bmc.kepler.AccountService.Authentication'] = {
-            ['property_defaults'] = {['AccountLockoutDuration'] = 300, ['AccountLockoutThreshold'] = 5},
+            ['property_defaults'] = {
+                ['AccountLockoutDuration'] = 300,
+                ['AccountLockoutThreshold'] = 5,
+                ['AccountLockoutCounterResetAfter'] = 300,
+                ['LocalAccountAuth'] = 'LocalFirst'
+            },
             ['privileges'] = {
                 ['path'] = privilege.ReadOnly,
                 ['props'] = {
                     ['AccountLockoutDuration'] = {['read'] = privilege.ReadOnly, ['write'] = privilege.SecurityMgmt},
-                    ['AccountLockoutThreshold'] = {['read'] = privilege.ReadOnly, ['write'] = privilege.SecurityMgmt}
+                    ['AccountLockoutThreshold'] = {['read'] = privilege.ReadOnly, ['write'] = privilege.SecurityMgmt},
+                    ['AccountLockoutCounterResetAfter'] = {
+                        ['read'] = privilege.ReadOnly,
+                        ['write'] = privilege.SecurityMgmt
+                    },
+                    ['LocalAccountAuth'] = {['read'] = privilege.ReadOnly, ['write'] = privilege.SecurityMgmt}
                 }
             },
             ['interface_types'] = authentication_intf_types

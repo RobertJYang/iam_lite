@@ -1,2 +1,5 @@
+-- version: 1.0.1 2025.04.21
+  * 生成AccountLockoutCounterResetAfter、LocalAccountAuth属性相关代码
+
 -- version: 1.0.0 2024.12.05
   * 初始化组件仓
