@@ -1,3 +1,6 @@
+-- version: 1.0.2 2025.06.14
+  * 支持创建vnc会话
+
 -- version: 1.0.1 2025.04.21
   * 生成AccountLockoutCounterResetAfter、LocalAccountAuth属性相关代码
 
