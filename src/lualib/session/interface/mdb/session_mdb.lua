@@ -65,6 +65,10 @@ function session_mdb:new_session_to_mdb_tree(session_info)
     self.m_sessions[#self.m_sessions + 1] = session
 end
 
+function session_mdb:new_vnc_session(ctx, ciphertext, auth_challenge, session_mode)
+    return self.m_session_service:new_vnc_session(ctx, ciphertext, auth_challenge, session_mode)
+end
+
 function session_mdb:delete_session_from_mdb_tree(session_id)
     local target_index = nil
     for index, session_obj in pairs(self.m_sessions) do

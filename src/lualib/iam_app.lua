@@ -10,6 +10,7 @@
 local session_collection = require 'session.domain.session_collection'
 local class = require 'mc.class'
 local log = require 'mc.logging'
+local custom_msg = require 'messages.custom'
 local IamService = require 'iam.service'
 local session_service = require 'session.service.session_service'
 local session_service_mdb = require 'session.interface.mdb.session_service_mdb'
@@ -57,7 +58,7 @@ function IamApp:mock_init_rpc()
     end)
 
     self:ImplSessionsSessionsNewVNCSession(function(obj, ctx, ...)
-        return ' '
+        return self.m_session_mdb:new_vnc_session(ctx, ...)
     end)
 
     self:ImplSessionsSessionsGetSessionLogoutType(function(obj, ctx, ...)
@@ -73,7 +74,7 @@ function IamApp:mock_init_rpc()
     end)
 
     self:ImplSessionsSessionsNewSessionBySSO(function(obj, ctx, ...)
-        return ' ', ' ', ' '
+        error(custom_msg.OperationNotSupport())
     end)
 
     self:ImplSessionsSessionsSetKvmKey(function(obj, ctx, ...)
@@ -85,23 +86,23 @@ function IamApp:mock_init_rpc()
     end)
 
     self:ImplSessionsSessionsNewSessionByCert(function(obj, ctx, ...)
-        return ' ', ' ', ' '
+        error(custom_msg.OperationNotSupport())
     end)
 
     self:ImplLDAPControllerLDAPControllerSetBindDnPassword(function(obj, ctx, ...)
-        return
+        error(custom_msg.OperationNotSupport())
     end)
 
     self:ImplKerberosKerberosImportKeyTable(function(obj, ctx, ...)
-        return
+        error(custom_msg.OperationNotSupport())
     end)
 
     self:ImplRemoteGroupsRemoteGroupsNew(function(obj, ctx, ...)
-        return ' '
+        error(custom_msg.OperationNotSupport())
     end)
 
     self:ImplRemoteGroupRemoteGroupDelete(function(obj, ctx, ...)
-        return
+        error(custom_msg.OperationNotSupport())
     end)
 end
 

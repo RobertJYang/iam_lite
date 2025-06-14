@@ -11,6 +11,8 @@ local class = require 'mc.class'
 local singleton = require 'mc.singleton'
 local session_collection = require 'session.domain.session_collection'
 local enum = require 'class.types.types'
+
+local session = require 'session.domain.session'
 local SessionCollectionVNC = class(session_collection)
 
 function SessionCollectionVNC:ctor()
@@ -20,6 +22,12 @@ end
 
 function SessionCollectionVNC:init()
     SessionCollectionVNC.super.init(self)
+end
+
+function SessionCollectionVNC:create(account, password, create_session_mode, ip)
+    local session_obj = session.new(account, password, ip, self.session_type_string)
+    table.insert(self.collection, session_obj)
+    return session_obj
 end
 
 return singleton(SessionCollectionVNC)

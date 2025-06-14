@@ -10,6 +10,7 @@
 local class = require 'mc.class'
 local singleton = require 'mc.singleton'
 local enum = require 'class.types.types'
+local cjson = require 'cjson'
 local web_session = require 'session.domain.session_collection_web'
 local cli_session = require 'session.domain.session_collection_cli'
 local vnc_session = require 'session.domain.session_collection_vnc'
@@ -107,6 +108,26 @@ local function new_session_authenticate(user_name, password, session_type, ip)
         log:notice('call local authenticate failed')
         error(base_msg.InternalError())
     end
+    return account_info
+end
+
+local function new_vnc_session_authenticate(ciphertext, auth_challenge)
+    local ctx = context.new()
+    local ok, account_info = client:LocalAccountAuthNLocalAccountAuthNVncAuthenticate(ctx, ciphertext, auth_challenge)
+    if not ok then
+        log:notice('call vnc authenticate failed')
+        error(account_info)
+    end
+
+    account_info.Id = tonumber(account_info.Id)
+    account_info.RoleId = tonumber(account_info.RoleId)
+    account_info.LastLoginTime = tonumber(account_info.LastLoginTime)
+    if account_info.currnet_privileges == 'null' then
+        account_info.currnet_privileges = nil
+    else
+        account_info.currnet_privileges = cjson.decode(account_info.currnet_privileges)
+    end
+
     return account_info
 end
 
@@ -218,6 +239,18 @@ end
 
 function SessionService:create_console_session_by_key(session, session_type, session_mode)
 
+end
+
+function SessionService:new_vnc_session(ctx, ciphertext, auth_challenge, session_mode)
+    local vnc_account = new_vnc_session_authenticate(ciphertext, auth_challenge)
+    if session_mode == 2 then
+        return ''
+    end
+
+    local session_obj = session_type_map[enum.SessionType.VNC:value()].new():create(vnc_account,
+        '', session_mode, ctx.ClientAddr)
+    self.m_session_added:emit(session_obj)
+    return session_obj.session_id
 end
 
 function SessionService:set_kvm_key(ctx, kvm_key, mode)
