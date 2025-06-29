@@ -15,6 +15,8 @@ local IamService = require 'iam.service'
 local session_service = require 'session.service.session_service'
 local session_service_mdb = require 'session.interface.mdb.session_service_mdb'
 local session_mdb = require 'session.interface.mdb.session_mdb'
+local file_utils = require 'utils.file'
+local base_msg = require 'messages.base'
 local IamApp = class(IamService)
 
 function IamApp:ctor()
@@ -32,6 +34,7 @@ function IamApp:init()
     self:register_init_rpc()
     self:mock_init_rpc()
     self.m_session_service:session_timeout_monitor_start()
+    self.update_pam()
 end
 
 function IamApp:register_init_rpc()
@@ -104,6 +107,39 @@ function IamApp:mock_init_rpc()
     self:ImplRemoteGroupRemoteGroupDelete(function(obj, ctx, ...)
         error(custom_msg.OperationNotSupport())
     end)
+end
+
+function IamApp:update_pam()
+    local write_pam_faillock, err = file_utils.open_s('/data/trust/pam_faillock', 'w+')
+    
+    if not write_pam_faillock then
+        log:error("open failed %s", err)
+        return
+    end
+
+    local pam_faillock_content = '#%PAM-1.0\n'..
+    'auth        [default=die]        pam_faillock.so  authfail audit deny=5 '..
+    'fail_interval=300 unloxk_time=300 even_deny_root root_unloxk_time=300\n'..
+    'auth        required        pam_faillock.so  authsucc audit deny=5 '..
+    'fail_interval=300 unloxk_time=300 even_deny_root root_unloxk_time=300\n'
+    local ret = write_pam_faillock:write(pam_faillock_content)
+    write_pam_faillock:close()
+    if ret == -1 then
+        error(base_msg.InternalError())
+    end
+    log:notice("updata pam_faillock ok")
+
+    local write_pam_faillock_pre = file_utils.open_s('/data/trust/pam_faillock_pre', 'w+')
+    local pam_faillock_pre_content = '#%PAM-1.0\n'..
+    'auth        requisite        pam_faillock.so  preauth silent deny=5 '..
+    'fail_interval=300 unloxk_time=300 even_deny_root root_unloxk_time=300\n'
+    ret = write_pam_faillock_pre:write(pam_faillock_pre_content)
+    write_pam_faillock_pre:close()
+    if ret == -1 then
+        error(base_msg.InternalError())
+    end
+    log:notice("updata pam_faillock_pre ok")
+    return
 end
 
 return IamApp
