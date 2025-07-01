@@ -122,10 +122,10 @@ local function new_vnc_session_authenticate(ciphertext, auth_challenge)
     account_info.Id = tonumber(account_info.Id)
     account_info.RoleId = tonumber(account_info.RoleId)
     account_info.LastLoginTime = tonumber(account_info.LastLoginTime)
-    if account_info.currnet_privileges == 'null' then
-        account_info.currnet_privileges = nil
+    if account_info.current_privileges == 'null' then
+        account_info.current_privileges = nil
     else
-        account_info.currnet_privileges = cjson.decode(account_info.currnet_privileges)
+        account_info.current_privileges = cjson.decode(account_info.current_privileges)
     end
 
     return account_info
@@ -174,7 +174,10 @@ function SessionService:authenticate(ctx, user_name, password, domain)
         log:notice('call local authenticate failed')
         error(base_msg.InternalError())
     end
-    return account_info.Id, account_info.currnet_privileges, account_info.RoleId, {}
+    local account_id = tonumber(account_info.AccountData.Id)
+    local privileges = cjson.decode(account_info.AccountData.current_privileges)
+    local account_role_id = tonumber(account_info.AccountData.RoleId)
+    return account_id, privileges, account_role_id, {}
 end
 
 function SessionService:delete_all_sessions(ctx, session_type, logout_type)
