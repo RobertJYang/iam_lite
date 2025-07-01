@@ -16,6 +16,7 @@ local cli_session = require 'session.domain.session_collection_cli'
 local vnc_session = require 'session.domain.session_collection_vnc'
 local kvm_session = require 'session.domain.session_collection_kvm'
 local redfish_session = require 'session.domain.session_collection_redfish'
+local video_session = require 'session.domain.session_collection_video'
 local session_service_mdb = require 'session.interface.mdb.session_service_mdb'
 local singal = require 'mc.signal'
 local context = require 'mc.context'
@@ -34,6 +35,7 @@ local session_type_map = {
     [enum.SessionType.CLI:value()] = cli_session,
     [enum.SessionType.KVM:value()] = kvm_session,
     [enum.SessionType.VNC:value()] = vnc_session,
+    [enum.SessionType.VIDEO:value()] = video_session
 }
 
 

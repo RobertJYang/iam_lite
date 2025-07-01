@@ -19,6 +19,7 @@ local cli_session = require 'session.domain.session_collection_cli'
 local vnc_session = require 'session.domain.session_collection_vnc'
 local kvm_session = require 'session.domain.session_collection_kvm'
 local redfish_session = require 'session.domain.session_collection_redfish'
+local video_session = require 'session.domain.session_collection_video'
 local session_mdb = class()
 
 local session_type_string_map = {
@@ -27,6 +28,7 @@ local session_type_string_map = {
     ['CLI'] = cli_session,
     ['KVM'] = kvm_session,
     ['VNC'] = vnc_session,
+    ['VIDEO'] = video_session
 }
 
 function session_mdb:ctor(session_service)
