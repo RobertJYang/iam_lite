@@ -119,9 +119,9 @@ function IamApp:update_pam()
 
     local pam_faillock_content = '#%PAM-1.0\n'..
     'auth        [default=die]        pam_faillock.so  authfail audit deny=5 '..
-    'fail_interval=300 unloxk_time=300 even_deny_root root_unloxk_time=300\n'..
+    'fail_interval=300 unlock_time=300 even_deny_root root_unlock_time=300\n'..
     'auth        required        pam_faillock.so  authsucc audit deny=5 '..
-    'fail_interval=300 unloxk_time=300 even_deny_root root_unloxk_time=300\n'
+    'fail_interval=300 unlock_time=300 even_deny_root root_unlock_time=300\n'
     local ret = write_pam_faillock:write(pam_faillock_content)
     write_pam_faillock:close()
     if ret == -1 then
