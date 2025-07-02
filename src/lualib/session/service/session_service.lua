@@ -96,14 +96,14 @@ function SessionService:delete_session(session_id)
     local session_type = self.m_session_removed:emit(session_id)
 end
 
-local function new_session_authenticate(user_name, password, session_type, ip)
+local function new_session_authenticate(ctx, user_name, password, session_type, ip)
     local ext_config = {
         -- ['RecordOnly'] = true,
         -- ['RecodeLoginInfo'] = true,
         -- ['UpdateActiveTime'] = true,
         ['IsAuthPassword'] = true
     }
-    local ctx = context.new()
+    ctx.Interface = ctx.Interface == "WEB" and "Web" or ctx.Interface
     local ok, account_info = client:PLocalAccountAuthNLocalAccountAuthNLocalAuthenticate(ctx, user_name, password,
         ext_config)
     if not ok then
@@ -135,7 +135,7 @@ end
 
 function SessionService:new_session(ctx, user_name, password, session_type, domain, ip, extradata)
     -- 完成认证
-    local account_info = new_session_authenticate(user_name, password, session_type, ip)
+    local account_info = new_session_authenticate(ctx, user_name, password, session_type, ip)
     local session_obj = session_type_map[session_type].new():create(account_info, password, ip)
     self.m_session_added:emit(session_obj)
     return session_obj.token, session_obj.csrf_token, session_obj.session_id
@@ -169,7 +169,7 @@ function SessionService:authenticate(ctx, user_name, password, domain)
     local ext_config = {
         ['IsAuthPassword'] = true
     }
-    local ctx = context.new()
+    ctx.Interface = ctx.Interface == "WEB" and "Web" or ctx.Interface
     local ok, account_info = client:PLocalAccountAuthNLocalAccountAuthNLocalAuthenticate(ctx, user_name, password,
         ext_config)
     if not ok then
