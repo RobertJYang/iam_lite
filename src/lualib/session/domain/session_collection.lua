@@ -104,7 +104,7 @@ function SessionCollection:get_session_by_token(token, csrf_token)
     return target_index and self.collection[target_index]
 end
 
-function SessionCollection:remove_timeout_sessions()
+function SessionCollection:get_timeout_sessions()
     local timeout_session_id_list = {}
     local cur_time = vos.vos_get_cur_time_stamp()
     for _, session_obj in pairs(self.collection) do
@@ -112,10 +112,7 @@ function SessionCollection:remove_timeout_sessions()
             table.insert(timeout_session_id_list, session_obj.session_id)
         end
     end
-    for _, timeout_session_id in pairs(timeout_session_id_list) do
-        log:notice("session ((%s)) timeout, have to remove this session", timeout_session_id)
-        self:delete(timeout_session_id)
-    end
+    return timeout_session_id_list
 end
 
 return singleton(SessionCollection)
