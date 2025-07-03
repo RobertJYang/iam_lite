@@ -52,6 +52,12 @@ function SessionService:init()
     self:singles_init()
 end
 
+function SessionService:delete_timeout_sesison_list(timeout_sesison_list)
+    for _, session_id in pairs(timeout_sesison_list) do
+        self:delete_session(session_id)
+    end
+end
+
 function SessionService:session_timeout_monitor_start()
     local skynet = require 'skynet'
     skynet.fork_loop({ count = 0 }, function()
@@ -59,7 +65,10 @@ function SessionService:session_timeout_monitor_start()
         local ok, err
         while true do
             for _, session_collection in pairs(session_type_map) do
-                ok, err = pcall(session_collection.new().remove_timeout_sessions, session_collection.new())
+                ok, err = pcall(function()
+                    local timeout_sesison_list = session_collection.new():get_timeout_sessions()
+                    self:delete_timeout_sesison_list(timeout_sesison_list)
+                end)
                 if not ok then
                     log:error("delete timeout sessions error %s", err.name)
                 end
