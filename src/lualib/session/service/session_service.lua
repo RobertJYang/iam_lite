@@ -108,7 +108,7 @@ local function new_session_authenticate(ctx, user_name, password, session_type, 
         ext_config)
     if not ok then
         log:notice('call local authenticate failed')
-        error(base_msg.InternalError())
+        error(account_info)
     end
     return account_info
 end
@@ -174,7 +174,7 @@ function SessionService:authenticate(ctx, user_name, password, domain)
         ext_config)
     if not ok then
         log:notice('call local authenticate failed')
-        error(base_msg.InternalError())
+        error(account_info)
     end
     local account_id = tonumber(account_info.AccountData.Id)
     local privileges = cjson.decode(account_info.AccountData.current_privileges)

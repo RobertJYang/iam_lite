@@ -1,6 +1,6 @@
 {
     "name": "iam",
-    "version": "1.0.7",
+    "version": "1.0.8",
     "type": "application",
     "deployConfig": "security.service",
     "author": "Huawei",
