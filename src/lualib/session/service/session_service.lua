@@ -105,6 +105,27 @@ function SessionService:delete_session(session_id)
     local session_type = self.m_session_removed:emit(session_id)
 end
 
+local function parse_login_interface(session_type, login_interface)
+    if type(session_type) == type(enum) and
+        session_type ~= enum.SessionType.GUI and
+        session_type ~= enum.SessionType.Redfish then
+        return nil
+    end
+
+    for _, value in pairs(enum.LoginInterface) do
+        if type(value) ~= type(enum) or value == enum.LoginInterface.default then
+            goto continue
+        end
+
+        if string.upper(login_interface) == string.upper(tostring(value)) then
+            return tostring(value)
+        end
+        ::continue::
+    end
+    
+    return nil
+end
+
 local function new_session_authenticate(ctx, user_name, password, session_type, ip)
     local ext_config = {
         -- ['RecordOnly'] = true,
@@ -112,7 +133,7 @@ local function new_session_authenticate(ctx, user_name, password, session_type, 
         -- ['UpdateActiveTime'] = true,
         ['IsAuthPassword'] = true
     }
-    ctx.Interface = ctx.Interface == "WEB" and "Web" or ctx.Interface
+    ctx.Interface = parse_login_interface(session_type, ctx.Interface)
     local ok, account_info = client:PLocalAccountAuthNLocalAccountAuthNLocalAuthenticate(ctx, user_name, password,
         ext_config)
     if not ok then
@@ -178,7 +199,7 @@ function SessionService:authenticate(ctx, user_name, password, domain)
     local ext_config = {
         ['IsAuthPassword'] = true
     }
-    ctx.Interface = ctx.Interface == "WEB" and "Web" or ctx.Interface
+    ctx.Interface = parse_login_interface(ctx.Interface, ctx.Interface)
     local ok, account_info = client:PLocalAccountAuthNLocalAccountAuthNLocalAuthenticate(ctx, user_name, password,
         ext_config)
     if not ok then
