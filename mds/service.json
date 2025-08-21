@@ -1,11 +1,14 @@
 {
     "name": "iam",
-    "version": "1.0.10",
+    "version": "1.0.11",
     "type": "application",
     "deployConfig": "security.service",
     "author": "Huawei",
     "license": "Mulan PSL v2",
     "description": "Identity and Access Management Module",
+    "codegen_policy": {
+        "version": "14"
+    },
     "dependencies": {
         "test": [
             {
@@ -18,13 +21,13 @@
                 "conan": "maca/[>=1.50.0]"
             },
             {
-                "conan": "rmcpd/[>=1.60.1]"
+                "conan": "rmcpd/[>=1.60.1 <1.90.0]"
             },
             {
                 "conan": "key_mgmt/[>=1.26.0]"
             },
             {
-                "conan": "mdb_interface/[>=1.60.14]"
+                "conan": "mdb_interface/[>=1.70.1]"
             },
             {
                 "conan": "libsoc_adapter/[>=1.60.0]"
@@ -33,22 +36,28 @@
                 "conan": "lsnmp/[>=1.20.0]"
             },
             {
-                "conan": "hwproxy/[>=0.0.1]"
+                "conan": "hwdiscovery/[>=1.60.0 <1.90.1]"
             },
             {
-                "conan": "hwdiscovery/[>=1.0.1]"
+                "conan": "bmc_network/[>=1.70.30]"
             },
             {
-                "conan": "bmc_network/[>=0.0.1]"
+                "conan": "dtframeforlua/[>=0.0.1]"
             },
             {
-                "conan": "event/[>=1.0.0]"
+                "conan": "file_transfer/[>=1.50.0]"
             },
             {
-                "conan": "frudata/[>=1.0.0]"
+                "conan": "event/[>=1.60.0]"
             },
             {
-                "conan": "account/[>=1.0.0]"
+                "conan": "frudata/[>=1.60.0]"
+            },
+            {
+                "conan": "account/[>=1.10.28]"
+            },
+            {
+                "conan": "libmc4lua/[>=1.70.4]"
             }
         ],
         "build": [
@@ -56,7 +65,10 @@
                 "conan": "libmc4lua/[>=1.60.0]"
             },
             {
-                "conan": "libiam/[>=1.0.2]"
+                "conan": "libiam/[>=1.90.1]"
+            },
+            {
+                "conan": "libsomp/[<1.80.9]"
             }
         ]
     },
@@ -139,7 +151,7 @@
             "description": "用户管理接口"
         },
         {
-            "path": "*",
+            "path": "/bmc/kepler/AccountService/Accounts/:ManagerAccountId",
             "interface": "bmc.kepler.AccountService.ManagerAccount",
             "properties": {
                 "UserName": ["subscribe"],
@@ -149,7 +161,9 @@
                 "Privileges": ["subscribe"],
                 "Enabled": ["subscribe"],
                 "Locked": ["subscribe"],
-                "LoginInterface": ["subscribe"]
+                "LoginInterface": ["subscribe"],
+                "PasswordChangeRequired": ["subscribe"],
+                "FirstLoginPolicy": ["subscribe"]
             },
             "description": "用户接口，用于缓存用户信息"
         },
@@ -157,12 +171,13 @@
             "path": "/bmc/kepler/AccountService",
             "interface": "bmc.kepler.AccountService",
             "properties": {
-                "HostUserManagementEnabled": ["subscribe"]                
+                "HostUserManagementEnabled": ["subscribe"],
+                "InitialPasswordNeedModify": ["subscribe"]
             },
             "description": "用户服务接口，用于缓存用户相关配置信息"
         },
         {
-            "path": "*",
+            "path": "/bmc/kepler/AccountService/Roles/:Id",
             "interface": "bmc.kepler.AccountService.Role",
             "properties": {
                 "RolePrivilege": ["subscribe"]
@@ -170,7 +185,7 @@
             "description": "角色接口，用于角色相关配置信息"
         },
         {
-            "path": "*",
+            "path": "/bmc/kepler/AccountService/Rules/:RuleId",
             "interface": "bmc.kepler.AccountService.Rule",
             "properties": {
                 "Enabled": ["subscribe"],
@@ -191,6 +206,12 @@
             "interface": "bmc.kepler.MicroComponent.ConfigManage",
             "properties": {},
             "description": "支持对account组件的配置兼容性管理"
+        },
+        {
+            "path": "*",
+            "interface": "bmc.kepler.Managers.LLDPReceive",
+            "properties": {},
+            "description": "支持收取LLDP报文用于校验板间通信"
         }
     ]
 }

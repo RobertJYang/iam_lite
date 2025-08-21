@@ -13,8 +13,7 @@
                         },
                         "usage": [
                             "PoweroffPer"
-                        ],
-                        "description": "会话超时时间(秒)"
+                        ]
                     },
                     "SessionMode": {
                         "privilege": {
@@ -30,8 +29,13 @@
                         },
                         "usage": [
                             "PoweroffPer"
-                        ],
-                        "description": "会话最大连接数"
+                        ]
+                    },
+                    "ServiceEnabled": {
+                        "privilege": {
+                            "read": ["ReadOnly"]
+                        },
+                        "default": true
                     }
                 }
             }
@@ -145,6 +149,11 @@
                             "write": ["UserMgmt"]
                         }
                     }
+                },
+                "methods": {
+                    "SessionDelete": {
+                        "privilege":["ConfigureSelf"]
+                    }
                 }
             }
         }
@@ -175,6 +184,26 @@
                             "PoweroffPer"
                         ],
                         "default": 5
+                    },
+                    "MaxAccountLockoutDuration": {
+                        "privilege": {
+                            "read": ["ReadOnly"],
+                            "write": ["SecurityMgmt"]
+                        },
+                        "usage": [
+                            "TemporaryPer"
+                        ],
+                        "default": 1800
+                    },
+                    "MaxAccountLockoutThreshold": {
+                        "privilege": {
+                            "read": ["ReadOnly"],
+                            "write": ["SecurityMgmt"]
+                        },
+                        "usage": [
+                            "TemporaryPer"
+                        ],
+                        "default": 6
                     },
                     "AccountLockoutCounterResetAfter": {
                         "privilege": {
@@ -230,8 +259,61 @@
     "Sessions": {
         "path": "/bmc/kepler/SessionService/Sessions",
         "privilege": ["ReadOnly"],
+        "tableName": "t_sessions",
         "interfaces": {
-            "bmc.kepler.SessionService.Sessions": {}
+            "bmc.kepler.SessionService.Sessions": {
+                "properties": {
+                    "ValidateSsoClient": {
+                        "privilege": {
+                            "read": ["ReadOnly"],
+                            "write": ["SecurityMgmt"]
+                        },
+                        "default": false,
+                        "usage": [
+                            "PoweroffPer"
+                        ]
+                    }
+                },
+                "methods": {
+                    "NewSession": {
+                        "privilege":["ConfigureSelf"]
+                    },
+                    "NewRemoteConsoleSession": {
+                        "privilege":["ConfigureSelf"]
+                    },
+                    "NewVNCSession": {
+                        "privilege":["ConfigureSelf"]
+                    },
+                    "SessionHeartBeat": {
+                        "privilege":["ConfigureSelf"]
+                    },
+                    "GetCLISessionList": {
+                        "privilege":["ReadOnly"]
+                    },
+                    "NewSessionBySSO": {
+                        "privilege":["ConfigureSelf"]
+                    },
+                    "SetKvmKey": {
+                        "privilege":["KVMMgmt"]
+                    },
+                    "DeleteAllSessions": {
+                        "privilege":["SecurityMgmt"]
+                    },
+                    "NewSessionByCert": {
+                        "privilege":["ConfigureSelf"]
+                    }
+                }
+            }
+        },
+        "properties": {
+            "Id": {
+                "baseType": "S32",
+                "primaryKey": true,
+                "usage": [
+                    "PoweroffPer"
+                ],
+                "description": "持久化ID, 全局唯一, 因持久化需要而添加, 无实际作用"
+            }
         }
     },
     "LDAP": {
@@ -249,8 +331,7 @@
                         "default": true,
                         "usage": [
                             "PoweroffPer"
-                        ],
-                        "description": "LDAP使能"
+                        ]
                     }
                 }
             }
@@ -281,8 +362,7 @@
                         "default": true,
                         "usage": [
                             "PoweroffPer"
-                        ],
-                        "description": "LDAP域控制器使能"
+                        ]
                     },
                     "HostAddr": {
                         "privilege": {
@@ -292,8 +372,7 @@
                         "notAllowNull": true,
                         "usage": [
                             "PoweroffPer"
-                        ],
-                        "description": "LDAP服务器地址"
+                        ]
                     },
                     "Port": {
                         "privilege": {
@@ -303,8 +382,7 @@
                         "default": 636,
                         "usage": [
                             "PoweroffPer"
-                        ],
-                        "description": "LDAPS端口"
+                        ]
                     },
                     "UserDomain": {
                         "privilege": {
@@ -314,8 +392,7 @@
                         "notAllowNull": true,
                         "usage": [
                             "PoweroffPer"
-                        ],
-                        "description": "LDAP服务域名"
+                        ]
                     },
                     "Folder": {
                         "privilege": {
@@ -325,8 +402,7 @@
                         "notAllowNull": true,
                         "usage": [
                             "PoweroffPer"
-                        ],
-                        "description": "用户应用文件夹"
+                        ]
                     },
                     "BindDN": {
                         "privilege": {
@@ -336,8 +412,7 @@
                         "notAllowNull": true,
                         "usage": [
                             "PoweroffPer"
-                        ],
-                        "description": "代理用户"
+                        ]
                     },
                     "CertVerifyEnabled": {
                         "privilege": {
@@ -347,8 +422,7 @@
                         "default": true,
                         "usage": [
                             "PoweroffPer"
-                        ],
-                        "description": "证书校验使能"
+                        ]
                     },
                     "CertVerifyLevel": {
                         "privilege": {
@@ -358,8 +432,12 @@
                         "default": 2,
                         "usage": [
                             "PoweroffPer"
-                        ],
-                        "description": "证书校验级别, 2-Demand，3-Allow"
+                        ]
+                    }
+                },
+                "methods": {
+                    "SetBindDnPassword": {
+                        "privilege": ["UserMgmt"]
                     }
                 }
             }
@@ -447,8 +525,7 @@
                         "default": true,
                         "usage": [
                             "PoweroffPer"
-                        ],
-                        "description": "Kerberos使能"
+                        ]
                     },
                     "Address": {
                         "privilege": {
@@ -457,8 +534,7 @@
                         },
                         "usage": [
                             "PoweroffPer"
-                        ],
-                        "description": "Kerberos服务器地址"
+                        ]
                     },
                     "Port": {
                         "privilege": {
@@ -467,8 +543,7 @@
                         },
                         "usage": [
                             "PoweroffPer"
-                        ],
-                        "description": "Kerberos端口"
+                        ]
                     },
                     "Realm": {
                         "privilege": {
@@ -477,8 +552,12 @@
                         },
                         "usage": [
                             "PoweroffPer"
-                        ],
-                        "description": "Kerberos领域"
+                        ]
+                    }
+                },
+                "methods": {
+                    "ImportKeyTable": {
+                        "privilege": ["UserMgmt"]
                     }
                 }
             }
@@ -496,10 +575,42 @@
     },
     "RemoteGroups": {
         "path": "/bmc/kepler/AccountService/RemoteGroups",
-        "privilege": ["UserMgmt"],
+        "privilege": ["ReadOnly"],
         "interfaces": {
             "bmc.kepler.AccountService.RemoteGroups": {
-                "properties": {}
+                "properties": {
+                    "AllowedLoginInterfaces": {
+                        "privilege": {
+                            "read": ["ReadOnly"],
+                            "write": ["UserMgmt"]
+                        }
+                    }
+                },
+                "methods": {
+                    "New": {
+                        "privilege":["UserMgmt"]
+                    }
+                }
+            }
+        }
+    },
+    "RemoteGroupsDB": {
+        "tableName": "t_remote_groups",
+        "properties": {
+            "Id": {
+                "baseType": "U8",
+                "primaryKey": true,
+                "usage": [
+                    "PoweroffPer"
+                ],
+                "description": "因持久化需要而添加,无实际作用,RemoteGroups仅有一条数据"
+            },
+            "AllowedLoginInterfaces": {
+                "baseType": "U32",
+                "default": 137,
+                "usage": [
+                    "PoweroffPer"
+                ]
             }
         }
     },
@@ -515,70 +626,58 @@
                             "read": ["ReadOnly"],
                             "write": ["UserMgmt"]
                         },
-                        "baseType": "U8",
                         "usage": [
                             "PoweroffPer"
-                        ],
-                        "description": "用户组类型"
+                        ]
                     },
                     "ControllerId": {
                         "privilege": {
                             "read": ["ReadOnly"],
                             "write": ["UserMgmt"]
                         },
-                        "baseType": "U8",
                         "usage": [
                             "PoweroffPer"
-                        ],
-                        "description": "域控制器ID-外键"
+                        ]
                     },
                     "SID": {
                         "privilege": {
                             "read": ["ReadOnly"],
                             "write": ["UserMgmt"]
                         },
-                        "baseType": "String",
                         "notAllowNull": true,
                         "usage": [
                             "PoweroffPer"
-                        ],
-                        "description": "SID，用于krb组"
+                        ]
                     },
                     "Name": {
                         "privilege": {
                             "read": ["ReadOnly"],
                             "write": ["UserMgmt"]
                         },
-                        "baseType": "String",
                         "notAllowNull": true,
                         "usage": [
                             "PoweroffPer"
-                        ],
-                        "description": "用户组名"
+                        ]
                     },
                     "UserRoleId": {
                         "privilege": {
                             "read": ["ReadOnly"],
                             "write": ["UserMgmt"]
                         },
-                        "baseType": "U8",
                         "notAllowNull": true,
                         "usage": [
                             "PoweroffPer"
-                        ],
-                        "description": "组角色，2-8与BMC内角色匹配"
+                        ]
                     },
                     "Folder": {
                         "privilege": {
                             "read": ["ReadOnly"],
                             "write": ["UserMgmt"]
                         },
-                        "baseType": "String",
                         "notAllowNull": false,
                         "usage": [
                             "PoweroffPer"
-                        ],
-                        "description": "组应用文件夹"
+                        ]
                     },
                     "PermitRuleIds": {
                         "privilege": {
@@ -592,7 +691,12 @@
                             "read": ["ReadOnly"],
                             "write": ["UserMgmt"]
                         },
-                        "default": ""
+                        "default": []
+                    }
+                },
+                "methods": {
+                    "Delete": {
+                        "privilege":["UserMgmt"]
                     }
                 }
             }
@@ -668,24 +772,39 @@
                             "read": ["ReadOnly"],
                             "write": ["UserMgmt"]
                         },
-                        "baseType": "Boolean",
                         "default": false,
                         "usage": [
                             "PoweroffPer"
-                        ],
-                        "description": "双因素认证使能"
+                        ]
                     },
                     "OCSPEnabled": {
                         "privilege": {
                             "read": ["ReadOnly"],
                             "write": ["UserMgmt"]
                         },
-                        "baseType": "Boolean",
                         "default": false,
                         "usage": [
                             "PoweroffPer"
                         ],
                         "description": "联机证书状态检查使能"
+                    },
+                    "InterChassisAuthEnabled": {
+                        "privilege": {
+                            "read": ["ReadOnly"],
+                            "write": ["UserMgmt"]
+                        },
+                        "usage": [
+                            "PoweroffPer"
+                        ]
+                    },
+                    "InterChassisValidation": {
+                        "privilege": {
+                            "read": ["ReadOnly"],
+                            "write": ["UserMgmt"]
+                        },
+                        "usage": [
+                            "PoweroffPer"
+                        ]
                     }
                 }
             }

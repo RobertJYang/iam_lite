@@ -10,7 +10,10 @@
 local M = {}
 
 M.t_authentication = { { Id = 1, AccountLockoutDuration = 300, AccountLockoutThreshold = 5 } }
-M.t_certificate_authentication = { { Id = 1, Enable = false, OCSPEnabled = false } }
+M.t_certificate_authentication = {
+    { Id = 1, Enabled = false, OCSPEnabled = false , InterChassisAuthEnabled = false,
+        InterChassisValidation = [=[LLDP]=]}
+}
 M.t_session_service = {
     {
         SessionType = [=[SessionType_GUI]=],
@@ -43,13 +46,18 @@ M.t_session_service = {
     SessionModeDB = [=[OccupationMode_Shared]=],
     SessionMaxCount = 5
     }, {
-    SessionType = [=[SessionType_VEDIO]=],
+    SessionType = [=[SessionType_VIDEO]=],
     SessionTimeout = 600,
     SessionModeDB = [=[OccupationMode_Exclusive]=],
     SessionMaxCount = 1
+    }, {
+        SessionType = [=[SessionType_INTER_CHASSIS]=],
+        SessionTimeout = 1200,
+        SessionModeDB = [=[OccupationMode_Shared]=],
+        SessionMaxCount = 4
     }
 }
-M.t_ldap = { { Id = 1, Enable = false } }
+M.t_ldap = { { Id = 1, Enabled = false } }
 M.t_ldap_controller = {
     {
         Id = 1,
@@ -158,4 +166,5 @@ M.t_ldap_controller = {
 M.t_kerberos = { { Id = 1, Enabled = false, Address = [=[]=], Port = 88, Realm = [=[]=] } }
 M.t_usb_authentication = { { Id = 1, USBUncompressPassword = [=[]=] } }
 M.t_sessions = { { Id = 0, ValidateSsoClient = false } }
-return {}
+M.t_remote_groups = { {Id= 1, AllowedLoginInterfaces = 137}}
+return M

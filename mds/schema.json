@@ -160,6 +160,20 @@
                 "Shared": {},
                 "Exclusive": {}
             }
+        },
+        "SessionType": {
+            "type": "object",
+            "properties": {
+                "GUI": {},
+                "Redfish": {},
+                "CLI": {},
+                "SSO": {},
+                "KVM": {},
+                "VNC": {},
+                "KVM_VMM": {},
+                "VIDEO": {},
+                "ALL": {}
+            }
         }
     }
 }

@@ -8,6 +8,8 @@
 -- MERCHANTABILITY OR FIT FOR A PARTICULAR PURPOSE.
 -- See the Mulan PSL v2 for more details.
 
+-- 添加libiam依赖路径
+package.path = '/opt/bmc/lualib/libiam/?.lua;' .. package.path
 require 'skynet.manager'
 local skynet = require 'skynet'
 local logging = require 'mc.logging'
