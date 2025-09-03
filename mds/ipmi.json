@@ -1,5 +1,5 @@
 {
-    "package": "iamIpmiCmds",
+    "package": "IamIpmiCmds",
     "cmds": {
         "TestUserPassword": {
             "netfn": "0x6",
@@ -1044,6 +1044,165 @@
                 }
             ]
         },
+        "GetLdapConfiguration":{
+            "netfn": "0x30",
+            "cmd": "0x93",
+            "priority": "Default",
+            "role": "User",
+            "privilege": ["ReadOnly"],
+            "req": [
+                {
+                    "data": "ManufactureId",
+                    "baseType": "U32",
+                    "len": "3B",
+                    "customizedRule": "Manufacturer"
+                },
+                {
+                    "data": "SubCmd",
+                    "baseType": "U8",
+                    "len": "1B",
+                    "value": "0x84"
+                },
+                {
+                    "data": "ControllerId",
+                    "baseType": "U8",
+                    "len": "1B"
+                },
+                {
+                    "data": "GroupId",
+                    "baseType": "U8",
+                    "len": "1B"
+                },
+                {
+                    "data": "ParameterSelector",
+                    "baseType": "U8",
+                    "len": "1B"
+                },
+                {
+                    "data": "Offset",
+                    "baseType": "U8",
+                    "len": "1B"
+                },
+                {
+                    "data": "Length",
+                    "baseType": "U8",
+                    "len": "1B"
+                }
+            ],
+            "rsp": [
+                {
+                    "data": "CompletionCode",
+                    "baseType": "U8",
+                    "len": "1B"
+                },
+                {
+                    "data": "ManufactureId",
+                    "baseType": "U32",
+                    "len": "3B",
+                    "customizedRule": "Manufacturer"
+                },
+                {
+                    "data": "EndOfList",
+                    "baseType": "U8",
+                    "len": "1b"
+                },
+                {
+                    "data": "Reserved",
+                    "baseType": "U8",
+                    "len": "7b"
+                },
+                {
+                    "data": "Data",
+                    "baseType": "String",
+                    "len": "*"
+                }
+            ]
+        },
+        "SetLdapConfiguration":{
+            "netfn": "0x30",
+            "cmd": "0x93",
+            "priority": "Default",
+            "role": "Administrator",
+            "privilege": ["UserMgmt"],
+            "sysLockedPolicy": "Forbidden",
+            "req": [
+                {
+                    "data": "ManufactureId",
+                    "baseType": "U32",
+                    "len": "3B",
+                    "customizedRule": "Manufacturer"
+                },
+                {
+                    "data": "SubCmd",
+                    "baseType": "U8",
+                    "len": "1B",
+                    "value": "0x83"
+                },
+                {
+                    "data": "ControllerId",
+                    "baseType": "U8",
+                    "len": "1B"
+                },
+                {
+                    "data": "GroupId",
+                    "baseType": "U8",
+                    "len": "1B"
+                },
+                {
+                    "data": "ParameterSelector",
+                    "baseType": "U8",
+                    "len": "1B"
+                },
+                {
+                    "data": "Reserved1",
+                    "baseType": "U8",
+                    "len": "1B"
+                },
+                {
+                    "data": "Reserved2",
+                    "baseType": "U8",
+                    "len": "1B"
+                },
+                {
+                    "data": "Flag",
+                    "baseType": "U8",
+                    "len": "1b"
+                },
+                {
+                    "data": "Reserved",
+                    "baseType": "U8",
+                    "len": "7b"
+                },
+                {
+                    "data": "Offset",
+                    "baseType": "U8",
+                    "len": "1B"
+                },
+                {
+                    "data": "Length",
+                    "baseType": "U8",
+                    "len": "1B"
+                },
+                {
+                    "data": "Data",
+                    "baseType": "String",
+                    "len": "*"
+                }
+            ],
+            "rsp": [
+                {
+                    "data": "CompletionCode",
+                    "baseType": "U8",
+                    "len": "1B"
+                },
+                {
+                    "data": "ManufactureId",
+                    "baseType": "U32",
+                    "len": "3B",
+                    "customizedRule": "Manufacturer"
+                }
+            ]
+        },
         "CheckVncPassword": {
             "netfn": "0x30",
             "cmd": "0x94",
@@ -1134,6 +1293,295 @@
                 },
                 {
                     "data": "token",
+                    "baseType": "String",
+                    "len": "*"
+                }
+            ],
+            "rsp": [
+                {
+                    "data": "CompletionCode",
+                    "baseType": "U8",
+                    "len": "1B"
+                },
+                {
+                    "data": "ManufactureId",
+                    "baseType": "U32",
+                    "len": "3B",
+                    "customizedRule": "Manufacturer"
+                }
+            ]
+        },
+        "GetSessionMode":{
+            "netfn": "0x30",
+            "cmd": "0x93",
+            "priority": "Default",
+            "role": "User",
+            "privilege": ["ReadOnly"],
+            "req": [
+                {
+                    "data": "ManufactureId",
+                    "baseType": "U32",
+                    "len": "3B",
+                    "customizedRule": "Manufacturer"
+                },
+                {
+                    "data": "SubCmd",
+                    "baseType": "U8",
+                    "len": "1B",
+                    "value": "0x76"
+                },
+                {
+                    "data": "Function",
+                    "baseType": "U8",
+                    "len": "1B",
+                    "value": "0x09"
+                },
+                {
+                    "data": "SessionType",
+                    "baseType": "U8",
+                    "len": "1B"
+                }
+            ],
+            "rsp": [
+                {
+                    "data": "CompletionCode",
+                    "baseType": "U8",
+                    "len": "1B"
+                },
+                {
+                    "data": "ManufactureId",
+                    "baseType": "U32",
+                    "len": "3B",
+                    "customizedRule": "Manufacturer"
+                },
+                {
+                    "data": "Length",
+                    "baseType": "U8",
+                    "len": "1B"
+                },
+                {
+                    "data": "Data",
+                    "baseType": "String",
+                    "len": "*"
+                }
+            ]
+        },
+        "GetSessionTimeout":{
+            "netfn": "0x30",
+            "cmd": "0x93",
+            "priority": "Default",
+            "role": "User",
+            "privilege": ["ReadOnly"],
+            "req": [
+                {
+                    "data": "ManufactureId",
+                    "baseType": "U32",
+                    "len": "3B",
+                    "customizedRule": "Manufacturer"
+                },
+                {
+                    "data": "SubCmd",
+                    "baseType": "U8",
+                    "len": "1B",
+                    "value": "0x76"
+                },
+                {
+                    "data": "Function",
+                    "baseType": "U8",
+                    "len": "1B",
+                    "value": "0x0A"
+                },
+                {
+                    "data": "SessionType",
+                    "baseType": "U8",
+                    "len": "1B"
+                }
+            ],
+            "rsp": [
+                {
+                    "data": "CompletionCode",
+                    "baseType": "U8",
+                    "len": "1B"
+                },
+                {
+                    "data": "ManufactureId",
+                    "baseType": "U32",
+                    "len": "3B",
+                    "customizedRule": "Manufacturer"
+                },
+                {
+                    "data": "Length",
+                    "baseType": "U8",
+                    "len": "1B"
+                },
+                {
+                    "data": "Data",
+                    "baseType": "String",
+                    "len": "*"
+                }
+            ]
+
+        },
+        "GetSessionMaxCount":{
+            "netfn": "0x30",
+            "cmd": "0x93",
+            "priority": "Default",
+            "role": "User",
+            "privilege": ["ReadOnly"],
+            "req": [
+                {
+                    "data": "ManufactureId",
+                    "baseType": "U32",
+                    "len": "3B",
+                    "customizedRule": "Manufacturer"
+                },
+                {
+                    "data": "SubCmd",
+                    "baseType": "U8",
+                    "len": "1B",
+                    "value": "0x76"
+                },
+                {
+                    "data": "Function",
+                    "baseType": "U8",
+                    "len": "1B",
+                    "value": "0x0B"
+                },
+                {
+                    "data": "SessionType",
+                    "baseType": "U8",
+                    "len": "1B"
+                }
+            ],
+            "rsp": [
+                {
+                    "data": "CompletionCode",
+                    "baseType": "U8",
+                    "len": "1B"
+                },
+                {
+                    "data": "ManufactureId",
+                    "baseType": "U32",
+                    "len": "3B",
+                    "customizedRule": "Manufacturer"
+                },
+                {
+                    "data": "Length",
+                    "baseType": "U8",
+                    "len": "1B"
+                },
+                {
+                    "data": "Data",
+                    "baseType": "String",
+                    "len": "*"
+                }
+            ]
+
+        },
+        "SetSessionMode":{
+            "netfn": "0x30",
+            "cmd": "0x93",
+            "priority": "Default",
+            "role": "Operator",
+            "privilege": ["BasicSetting"],
+            "sysLockedPolicy": "Forbidden",
+            "req": [
+                {
+                    "data": "ManufactureId",
+                    "baseType": "U32",
+                    "len": "3B",
+                    "customizedRule": "Manufacturer"
+                },
+                {
+                    "data": "SubCmd",
+                    "baseType": "U8",
+                    "len": "1B",
+                    "value": "0x77"
+                },
+                {
+                    "data": "Function",
+                    "baseType": "U8",
+                    "len": "1B",
+                    "value": "0x09"
+                },
+                {
+                    "data": "SessionType",
+                    "baseType": "U8",
+                    "len": "1B"
+                },
+                {
+                    "data": "Reserved",
+                    "baseType": "U8",
+                    "len": "1B"
+                },
+                {
+                    "data": "Length",
+                    "baseType": "U8",
+                    "len": "1B"
+                },
+                {
+                    "data": "SessionMode",
+                    "baseType": "String",
+                    "len": "*"
+                }
+            ],
+            "rsp": [
+                {
+                    "data": "CompletionCode",
+                    "baseType": "U8",
+                    "len": "1B"
+                },
+                {
+                    "data": "ManufactureId",
+                    "baseType": "U32",
+                    "len": "3B",
+                    "customizedRule": "Manufacturer"
+                }
+            ]
+        },
+        "SetSessionTimeout":{
+            "netfn": "0x30",
+            "cmd": "0x93",
+            "priority": "Default",
+            "role": "Operator",
+            "privilege": ["BasicSetting"],
+            "sysLockedPolicy": "Forbidden",
+            "req": [
+                {
+                    "data": "ManufactureId",
+                    "baseType": "U32",
+                    "len": "3B",
+                    "customizedRule": "Manufacturer"
+                },
+                {
+                    "data": "SubCmd",
+                    "baseType": "U8",
+                    "len": "1B",
+                    "value": "0x77"
+                },
+                {
+                    "data": "Function",
+                    "baseType": "U8",
+                    "len": "1B",
+                    "value": "0x0A"
+                },
+                {
+                    "data": "SessionType",
+                    "baseType": "U8",
+                    "len": "1B"
+                },
+                {
+                    "data": "Reserved",
+                    "baseType": "U8",
+                    "len": "1B"
+                },
+                {
+                    "data": "Length",
+                    "baseType": "U8",
+                    "len": "1B"
+                },
+                {
+                    "data": "SessionTimeout",
                     "baseType": "String",
                     "len": "*"
                 }
