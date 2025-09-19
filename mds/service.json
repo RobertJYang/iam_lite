@@ -1,6 +1,6 @@
 {
     "name": "iam",
-    "version": "1.0.11",
+    "version": "1.0.12",
     "type": "application",
     "deployConfig": "security.service",
     "author": "Huawei",
@@ -66,9 +66,6 @@
             },
             {
                 "conan": "libiam/[>=1.90.1]"
-            },
-            {
-                "conan": "libsomp/[<1.80.9]"
             }
         ]
     },
