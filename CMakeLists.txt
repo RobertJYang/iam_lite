@@ -4,8 +4,10 @@ project(iam)
 set(TARGET_LIB ${PROJECT_NAME})
 set(BUILD_DIR temp)
 
-include(${CMAKE_BINARY_DIR}/conanbuildinfo.cmake)
-conan_basic_setup()
+if (EXISTS "${CMAKE_BINARY_DIR}/conanbuildinfo.cmake")
+    include(${CMAKE_BINARY_DIR}/conanbuildinfo.cmake)
+    conan_basic_setup()
+endif()
 
 set(APP_INSTALL_DIR opt/bmc/apps/${PROJECT_NAME})
 set(LUACLIB_INSTALL_DIR ${APP_INSTALL_DIR}/luaclib)
@@ -30,11 +32,9 @@ install(DIRECTORY csr/ DESTINATION ${CSR_INSTALL_DIR} OPTIONAL)
 install(FILES mds/schema.json DESTINATION ${APP_INSTALL_DIR}/mds OPTIONAL)
 install(FILES mds/service.json DESTINATION ${APP_INSTALL_DIR}/mds OPTIONAL)
 
-if(BUILD_MANUFACTURE OR ENABLE_TEST STREQUAL "ON")
+if(BUILD_MANUFACTURE OR ENABLE_TEST)
     install(FILES manufacture/default_datas.lua RENAME datas.lua DESTINATION ${APP_INSTALL_DIR})
     install(DIRECTORY gen/${PROJECT_NAME}/ DESTINATION ${APP_INSTALL_DIR} PATTERN datas.lua EXCLUDE)
 else()
     install(DIRECTORY gen/${PROJECT_NAME}/ DESTINATION ${APP_INSTALL_DIR})
 endif()
-
-
