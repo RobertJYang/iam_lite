@@ -567,6 +567,15 @@ local Sessions = {
                 ['usage'] = {'PoweroffPer'},
                 ['privilege'] = {['read'] = {'ReadOnly'}, ['write'] = {'SecurityMgmt'}},
                 ['validator'] = sessions_intf_types.ValidateSsoClient
+            },
+            ['SsoEnabled'] = {
+                ['baseType'] = 'Boolean',
+                ['readOnly'] = false,
+                ['options'] = {['emitsChangedSignal'] = 'true'},
+                ['usage'] = {'PoweroffPer'},
+                ['privilege'] = {['read'] = {'ReadOnly'}, ['write'] = {'SecurityMgmt'}},
+                ['default'] = true,
+                ['validator'] = sessions_intf_types.SsoEnabled
             }
         },
         ['bmc.kepler.Object.Properties'] = {

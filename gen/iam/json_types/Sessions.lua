@@ -44,6 +44,52 @@ EOccupationMode.Exclusive = EOccupationMode.new(1)
 
 Sessions.OccupationMode = EOccupationMode
 
+---@class Sessions.SsoEnabled
+---@field SsoEnabled boolean
+local TSsoEnabled = {}
+TSsoEnabled.__index = TSsoEnabled
+TSsoEnabled.group = {}
+
+local function TSsoEnabled_from_obj(obj)
+    return setmetatable(obj, TSsoEnabled)
+end
+
+function TSsoEnabled.new(SsoEnabled)
+    return TSsoEnabled_from_obj({SsoEnabled = SsoEnabled == nil and true or SsoEnabled})
+end
+---@param obj Sessions.SsoEnabled
+function TSsoEnabled:init_from_obj(obj)
+    self.SsoEnabled = obj.SsoEnabled == nil and true or obj.SsoEnabled
+end
+
+function TSsoEnabled:remove_error_props(errs, obj)
+    utils.remove_obj_error_property(obj, errs, TSsoEnabled.group)
+end
+
+TSsoEnabled.from_obj = TSsoEnabled_from_obj
+
+TSsoEnabled.proto_property = {'SsoEnabled'}
+
+TSsoEnabled.default = {false}
+
+TSsoEnabled.struct = {{name = 'SsoEnabled', is_array = false, struct = nil}}
+
+function TSsoEnabled:validate(prefix, errs, need_convert)
+    prefix = prefix or ''
+
+    validate.Optional(prefix .. 'SsoEnabled', self.SsoEnabled, 'bool', false, errs, need_convert)
+
+    TSsoEnabled:remove_error_props(errs, self)
+    validate.CheckUnknowProperty(self, TSsoEnabled.proto_property, errs, need_convert)
+    return self
+end
+
+function TSsoEnabled:unpack(_)
+    return self.SsoEnabled
+end
+
+Sessions.SsoEnabled = TSsoEnabled
+
 ---@class Sessions.ValidateSsoClient
 ---@field ValidateSsoClient boolean
 local TValidateSsoClient = {}
@@ -1461,20 +1507,22 @@ end
 
 Sessions.GetCLISessionListRsp = TGetCLISessionListRsp
 
-Sessions.interface = mdb.register_interface('bmc.kepler.SessionService.Sessions',
-    {ValidateSsoClient = {'b', nil, false, false, false}}, {
-        NewSession = {'a{ss}sayyssa{ss}', 'sss', TNewSessionReq, TNewSessionRsp},
-        NewRemoteConsoleSession = {'a{ss}syy', 'ss', TNewRemoteConsoleSessionReq, TNewRemoteConsoleSessionRsp},
-        NewVNCSession = {'a{ss}ssy', 's', TNewVNCSessionReq, TNewVNCSessionRsp},
-        SessionHeartBeat = {'a{ss}sy', '', TSessionHeartBeatReq, TSessionHeartBeatRsp},
-        GetCLISessionList = {'a{ss}', 'a(ssssass)', TGetCLISessionListReq, TGetCLISessionListRsp},
-        NewSessionBySSO = {'a{ss}syy', 'sss', TNewSessionBySSOReq, TNewSessionBySSORsp},
-        SetKvmKey = {'a{ss}sy', '', TSetKvmKeyReq, TSetKvmKeyRsp},
-        DeleteAllSessions = {'a{ss}yy', '', TDeleteAllSessionsReq, TDeleteAllSessionsRsp},
-        NewSessionByCert = {'a{ss}ssssy', 'sss', TNewSessionByCertReq, TNewSessionByCertRsp},
-        ValidateSessionWithCsrf = {'a{ss}yss', 's', TValidateSessionWithCsrfReq, TValidateSessionWithCsrfRsp},
-        ValidateSession = {'a{ss}ys', 's', TValidateSessionReq, TValidateSessionRsp},
-        GetSessionLogoutType = {'a{ss}s', 'y', TGetSessionLogoutTypeReq, TGetSessionLogoutTypeRsp}
-    }, {})
+Sessions.interface = mdb.register_interface('bmc.kepler.SessionService.Sessions', {
+    ValidateSsoClient = {'b', nil, false, false, false},
+    SsoEnabled = {'b', {'EMIT_CHANGE'}, false, true, false}
+}, {
+    NewSession = {'a{ss}sayyssa{ss}', 'sss', TNewSessionReq, TNewSessionRsp},
+    NewRemoteConsoleSession = {'a{ss}syy', 'ss', TNewRemoteConsoleSessionReq, TNewRemoteConsoleSessionRsp},
+    NewVNCSession = {'a{ss}ssy', 's', TNewVNCSessionReq, TNewVNCSessionRsp},
+    SessionHeartBeat = {'a{ss}sy', '', TSessionHeartBeatReq, TSessionHeartBeatRsp},
+    GetCLISessionList = {'a{ss}', 'a(ssssass)', TGetCLISessionListReq, TGetCLISessionListRsp},
+    NewSessionBySSO = {'a{ss}syy', 'sss', TNewSessionBySSOReq, TNewSessionBySSORsp},
+    SetKvmKey = {'a{ss}sy', '', TSetKvmKeyReq, TSetKvmKeyRsp},
+    DeleteAllSessions = {'a{ss}yy', '', TDeleteAllSessionsReq, TDeleteAllSessionsRsp},
+    NewSessionByCert = {'a{ss}ssssy', 'sss', TNewSessionByCertReq, TNewSessionByCertRsp},
+    ValidateSessionWithCsrf = {'a{ss}yss', 's', TValidateSessionWithCsrfReq, TValidateSessionWithCsrfRsp},
+    ValidateSession = {'a{ss}ys', 's', TValidateSessionReq, TValidateSessionRsp},
+    GetSessionLogoutType = {'a{ss}s', 'y', TGetSessionLogoutTypeReq, TGetSessionLogoutTypeRsp}
+}, {})
 
 return Sessions

@@ -272,6 +272,16 @@
                         "usage": [
                             "PoweroffPer"
                         ]
+                    },
+                    "SsoEnabled": {
+                        "privilege": {
+                            "read": ["ReadOnly"],
+                            "write": ["SecurityMgmt"]
+                        },
+                        "default": true,
+                        "usage": [
+                            "PoweroffPer"
+                        ]
                     }
                 },
                 "methods": {
