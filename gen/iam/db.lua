@@ -38,6 +38,7 @@ local def_types = require 'class.types.types'
 
 ---@class SessionsTable: Table
 ---@field ValidateSsoClient FieldBase
+---@field SsoEnabled FieldBase
 ---@field Id FieldBase
 
 ---@class LDAPTable: Table
@@ -146,7 +147,8 @@ function IamDBDatabase.new(path, datas)
     }):create_if_not_exist(datas and datas['t_authentication'])
     obj.Sessions = db:Table('t_sessions', {
         ValidateSsoClient = Col.BooleandField():cid(1):persistence_key('protect_power_off'):null():default(false),
-        Id = Col.IntegerField():cid(2):primary_key():persistence_key('protect_power_off'):max_length(32)
+        SsoEnabled = Col.BooleandField():cid(2):persistence_key('protect_power_off'):null():default(true),
+        Id = Col.IntegerField():cid(3):primary_key():persistence_key('protect_power_off'):max_length(32)
     }):create_if_not_exist(datas and datas['t_sessions'])
     obj.LDAP = db:Table('t_ldap', {
         Enabled = Col.BooleandField():cid(1):persistence_key('protect_power_off'):null():default(true),

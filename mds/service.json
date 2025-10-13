@@ -1,6 +1,6 @@
 {
     "name": "iam",
-    "version": "1.0.12",
+    "version": "1.0.13",
     "type": "application",
     "deployConfig": "security.service",
     "author": "Huawei",
@@ -21,7 +21,7 @@
                 "conan": "maca/[>=1.50.0]"
             },
             {
-                "conan": "rmcpd/[>=1.60.1 <1.90.0]"
+                "conan": "rmcpd/[>=1.90.1 <=1.90.70]"
             },
             {
                 "conan": "key_mgmt/[>=1.26.0]"
@@ -36,7 +36,7 @@
                 "conan": "lsnmp/[>=1.20.0]"
             },
             {
-                "conan": "hwdiscovery/[>=1.60.0 <1.90.1]"
+                "conan": "hwdiscovery/[>=1.60.0]"
             },
             {
                 "conan": "bmc_network/[>=1.70.30]"
