@@ -203,10 +203,10 @@ end
 SessionService.SessionTimeout = TSessionTimeout
 
 SessionService.interface = mdb.register_interface('bmc.kepler.SessionService', {
-    SessionTimeout = {'u', {'EMIT_CHANGE'}, false, nil, false},
-    SessionMode = {'u', {'EMIT_CHANGE'}, false, 1, false},
-    SessionMaxCount = {'u', {'EMIT_CHANGE'}, true, nil, false},
-    ServiceEnabled = {'b', {}, true, true, false}
+    SessionTimeout = {'u', {'EMIT_CHANGE'}, false, nil},
+    SessionMode = {'u', {'EMIT_CHANGE'}, false, 1},
+    SessionMaxCount = {'u', {'EMIT_CHANGE'}, true, nil},
+    ServiceEnabled = {'b', {}, true, true}
 }, {}, {})
 
 return SessionService

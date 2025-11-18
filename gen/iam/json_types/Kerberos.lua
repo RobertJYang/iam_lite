@@ -295,10 +295,10 @@ end
 Kerberos.ImportKeyTableReq = TImportKeyTableReq
 
 Kerberos.interface = mdb.register_interface('bmc.kepler.AccountService.Kerberos', {
-    Enabled = {'b', nil, false, true, false},
-    Address = {'s', nil, false, nil, false},
-    Port = {'i', nil, false, nil, false},
-    Realm = {'s', nil, false, nil, false}
+    Enabled = {'b', nil, false, true},
+    Address = {'s', nil, false, nil},
+    Port = {'i', nil, false, nil},
+    Realm = {'s', nil, false, nil}
 }, {ImportKeyTable = {'a{ss}s', '', TImportKeyTableReq, TImportKeyTableRsp}}, {})
 
 return Kerberos

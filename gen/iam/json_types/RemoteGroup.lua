@@ -471,14 +471,14 @@ end
 RemoteGroup.DeleteReq = TDeleteReq
 
 RemoteGroup.interface = mdb.register_interface('bmc.kepler.AccountService.RemoteGroup', {
-    GroupType = {'y', {'CONST'}, true, nil, false},
-    ControllerId = {'y', {'CONST'}, true, nil, false},
-    SID = {'s', {'EMIT_CHANGE'}, false, nil, false},
-    Name = {'s', {'EMIT_CHANGE'}, false, nil, false},
-    UserRoleId = {'y', {'EMIT_CHANGE'}, false, nil, false},
-    Folder = {'s', {'EMIT_CHANGE'}, false, nil, false},
-    PermitRuleIds = {'as', {'EMIT_CHANGE'}, false, {}, false},
-    LoginInterface = {'as', {'EMIT_CHANGE'}, false, {}, false}
+    GroupType = {'y', {'CONST'}, true, nil},
+    ControllerId = {'y', {'CONST'}, true, nil},
+    SID = {'s', {'EMIT_CHANGE'}, false, nil},
+    Name = {'s', {'EMIT_CHANGE'}, false, nil},
+    UserRoleId = {'y', {'EMIT_CHANGE'}, false, nil},
+    Folder = {'s', {'EMIT_CHANGE'}, false, nil},
+    PermitRuleIds = {'as', {'EMIT_CHANGE'}, false, {}},
+    LoginInterface = {'as', {'EMIT_CHANGE'}, false, {}}
 }, {Delete = {'a{ss}', '', TDeleteReq, TDeleteRsp}}, {})
 
 return RemoteGroup

@@ -1508,8 +1508,8 @@ end
 Sessions.GetCLISessionListRsp = TGetCLISessionListRsp
 
 Sessions.interface = mdb.register_interface('bmc.kepler.SessionService.Sessions', {
-    ValidateSsoClient = {'b', nil, false, false, false},
-    SsoEnabled = {'b', {'EMIT_CHANGE'}, false, true, false}
+    ValidateSsoClient = {'b', nil, false, false},
+    SsoEnabled = {'b', {'EMIT_CHANGE'}, false, true}
 }, {
     NewSession = {'a{ss}sayyssa{ss}', 'sss', TNewSessionReq, TNewSessionRsp},
     NewRemoteConsoleSession = {'a{ss}syy', 'ss', TNewRemoteConsoleSessionReq, TNewRemoteConsoleSessionRsp},

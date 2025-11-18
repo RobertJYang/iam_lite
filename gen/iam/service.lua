@@ -26,7 +26,7 @@ if not ok then
 end
 
 local SessionServiceTypes = require 'iam.json_types.SessionService'
-local PropertiesTypes = require 'iam.json_types.Properties'
+local PropertiesTypes = require 'mdb.bmc.kepler.Object.PropertiesInterface'
 local SessionTypes = require 'iam.json_types.Session'
 local AuthenticationTypes = require 'iam.json_types.Authentication'
 local RMCPTypes = require 'iam.json_types.RMCP'

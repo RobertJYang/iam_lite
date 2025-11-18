@@ -751,20 +751,20 @@ end
 Session.SessionDeleteReq = TSessionDeleteReq
 
 Session.interface = mdb.register_interface('bmc.kepler.SessionService.Session', {
-    ClientOriginIPAddress = {'s', nil, true, nil, false},
-    CreatedTime = {'s', nil, true, nil, false},
-    SessionId = {'s', nil, true, nil, false},
-    OemSessionType = {'y', nil, true, nil, false},
-    AccountPassword = {'s', nil, true, nil, false},
-    SessionType = {'s', nil, true, nil, false},
-    UserName = {'s', nil, true, nil, false},
-    LastLoginIp = {'s', nil, true, nil, false},
-    LastLoginTime = {'s', nil, true, nil, false},
-    AuthType = {'y', nil, true, nil, false},
-    Role = {'as', nil, true, nil, false},
-    Privileges = {'as', nil, true, nil, false},
-    AccountId = {'s', nil, true, nil, false},
-    BrowserType = {'y', nil, true, nil, false}
+    ClientOriginIPAddress = {'s', nil, true, nil},
+    CreatedTime = {'s', nil, true, nil},
+    SessionId = {'s', nil, true, nil},
+    OemSessionType = {'y', nil, true, nil},
+    AccountPassword = {'s', nil, true, nil},
+    SessionType = {'s', nil, true, nil},
+    UserName = {'s', nil, true, nil},
+    LastLoginIp = {'s', nil, true, nil},
+    LastLoginTime = {'s', nil, true, nil},
+    AuthType = {'y', nil, true, nil},
+    Role = {'as', nil, true, nil},
+    Privileges = {'as', nil, true, nil},
+    AccountId = {'s', nil, true, nil},
+    BrowserType = {'y', nil, true, nil}
 }, {SessionDelete = {'a{ss}y', '', TSessionDeleteReq, TSessionDeleteRsp}}, {})
 
 return Session

@@ -18,98 +18,6 @@ local mdb = require 'mc.mdb'
 
 local Role = {}
 
----@class Role.RolePrivilege
----@field RolePrivilege string[]
-local TRolePrivilege = {}
-TRolePrivilege.__index = TRolePrivilege
-TRolePrivilege.group = {}
-
-local function TRolePrivilege_from_obj(obj)
-    return setmetatable(obj, TRolePrivilege)
-end
-
-function TRolePrivilege.new(RolePrivilege)
-    return TRolePrivilege_from_obj({RolePrivilege = RolePrivilege or {}})
-end
----@param obj Role.RolePrivilege
-function TRolePrivilege:init_from_obj(obj)
-    self.RolePrivilege = obj.RolePrivilege or {}
-end
-
-function TRolePrivilege:remove_error_props(errs, obj)
-    utils.remove_obj_error_property(obj, errs, TRolePrivilege.group)
-end
-
-TRolePrivilege.from_obj = TRolePrivilege_from_obj
-
-TRolePrivilege.proto_property = {'RolePrivilege'}
-
-TRolePrivilege.default = {{}}
-
-TRolePrivilege.struct = {{name = 'RolePrivilege', is_array = true, struct = nil}}
-
-function TRolePrivilege:validate(prefix, errs, need_convert)
-    prefix = prefix or ''
-
-    validate.OptionalArray(prefix .. 'RolePrivilege', self.RolePrivilege, 'string', true, errs, need_convert)
-
-    TRolePrivilege:remove_error_props(errs, self)
-    validate.CheckUnknowProperty(self, TRolePrivilege.proto_property, errs, need_convert)
-    return self
-end
-
-function TRolePrivilege:unpack(_)
-    return self.RolePrivilege
-end
-
-Role.RolePrivilege = TRolePrivilege
-
----@class Role.Name
----@field Name string
-local TName = {}
-TName.__index = TName
-TName.group = {}
-
-local function TName_from_obj(obj)
-    return setmetatable(obj, TName)
-end
-
-function TName.new(Name)
-    return TName_from_obj({Name = Name})
-end
----@param obj Role.Name
-function TName:init_from_obj(obj)
-    self.Name = obj.Name
-end
-
-function TName:remove_error_props(errs, obj)
-    utils.remove_obj_error_property(obj, errs, TName.group)
-end
-
-TName.from_obj = TName_from_obj
-
-TName.proto_property = {'Name'}
-
-TName.default = {''}
-
-TName.struct = {{name = 'Name', is_array = false, struct = nil}}
-
-function TName:validate(prefix, errs, need_convert)
-    prefix = prefix or ''
-
-    validate.Optional(prefix .. 'Name', self.Name, 'string', true, errs, need_convert)
-
-    TName:remove_error_props(errs, self)
-    validate.CheckUnknowProperty(self, TName.proto_property, errs, need_convert)
-    return self
-end
-
-function TName:unpack(_)
-    return self.Name
-end
-
-Role.Name = TName
-
 ---@class Role.DeleteRsp
 local TDeleteRsp = {}
 TDeleteRsp.__index = TDeleteRsp
@@ -288,8 +196,8 @@ end
 Role.SetRolePrivilegeReq = TSetRolePrivilegeReq
 
 Role.interface = mdb.register_interface('bmc.kepler.AccountService.Role', {
-    Name = {'s', {'CONST'}, true, nil, false},
-    RolePrivilege = {'as', {'CONST'}, true, {}, false}
+    Name = {'s', {['emitsChangedSignal'] = 'const'}, true, nil},
+    RolePrivilege = {'as', {['emitsChangedSignal'] = 'const'}, true, {}}
 }, {
     SetRolePrivilege = {'a{ss}yb', '', TSetRolePrivilegeReq, TSetRolePrivilegeRsp},
     Delete = {'a{ss}', '', TDeleteReq, TDeleteRsp}

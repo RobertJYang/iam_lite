@@ -547,12 +547,12 @@ end
 Authentication.AuthenticateRsp = TAuthenticateRsp
 
 Authentication.interface = mdb.register_interface('bmc.kepler.AccountService.Authentication', {
-    AccountLockoutDuration = {'i', {'EMIT_CHANGE'}, false, 300, false},
-    AccountLockoutThreshold = {'i', {'EMIT_CHANGE'}, false, 5, false},
-    MaxAccountLockoutDuration = {'i', {}, false, 1800, false},
-    MaxAccountLockoutThreshold = {'i', {}, false, 6, false},
-    AccountLockoutCounterResetAfter = {'i', {}, false, 300, false},
-    LocalAccountAuth = {'s', {}, false, 'LocalFirst', false}
+    AccountLockoutDuration = {'i', {'EMIT_CHANGE'}, false, 300},
+    AccountLockoutThreshold = {'i', {'EMIT_CHANGE'}, false, 5},
+    MaxAccountLockoutDuration = {'i', {}, false, 1800},
+    MaxAccountLockoutThreshold = {'i', {}, false, 6},
+    AccountLockoutCounterResetAfter = {'i', {}, false, 300},
+    LocalAccountAuth = {'s', {}, false, 'LocalFirst'}
 }, {Authenticate = {'a{ss}says', 'iasya{ss}', TAuthenticateReq, TAuthenticateRsp}}, {})
 
 return Authentication
