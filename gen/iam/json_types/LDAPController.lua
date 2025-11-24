@@ -479,14 +479,14 @@ end
 LDAPController.SetBindDnPasswordReq = TSetBindDnPasswordReq
 
 LDAPController.interface = mdb.register_interface('bmc.kepler.AccountService.LDAP.LDAPController', {
-    Enabled = {'b', {}, false, true, false},
-    HostAddr = {'s', {'EMIT_CHANGE'}, false, nil, false},
-    Port = {'i', {'EMIT_CHANGE'}, false, 636, false},
-    UserDomain = {'s', {'EMIT_CHANGE'}, false, nil, false},
-    Folder = {'s', {'EMIT_CHANGE'}, false, nil, false},
-    BindDN = {'s', {'EMIT_CHANGE'}, false, nil, false},
-    CertVerifyEnabled = {'b', {'EMIT_CHANGE'}, false, true, false},
-    CertVerifyLevel = {'y', {}, false, 2, false}
+    Enabled = {'b', {}, false, true},
+    HostAddr = {'s', {'EMIT_CHANGE'}, false, nil},
+    Port = {'i', {'EMIT_CHANGE'}, false, 636},
+    UserDomain = {'s', {'EMIT_CHANGE'}, false, nil},
+    Folder = {'s', {'EMIT_CHANGE'}, false, nil},
+    BindDN = {'s', {'EMIT_CHANGE'}, false, nil},
+    CertVerifyEnabled = {'b', {'EMIT_CHANGE'}, false, true},
+    CertVerifyLevel = {'y', {}, false, 2}
 }, {SetBindDnPassword = {'a{ss}ay', '', TSetBindDnPasswordReq, TSetBindDnPasswordRsp}}, {})
 
 return LDAPController

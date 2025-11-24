@@ -207,7 +207,7 @@ end
 RemoteGroups.NewReq = TNewReq
 
 RemoteGroups.interface = mdb.register_interface('bmc.kepler.AccountService.RemoteGroups', {
-    AllowedLoginInterfaces = {'as', {}, false, {'Web', 'SSH', 'Redfish'}, false}
+    AllowedLoginInterfaces = {'as', {}, false, {'Web', 'SSH', 'Redfish'}}
 }, {New = {'a{ss}yyysssyasas', 's', TNewReq, TNewRsp}}, {})
 
 return RemoteGroups

@@ -25,7 +25,7 @@ local foreach_non_virtual_interface_objects = mdb_service.foreach_non_virtual_in
 
 local CipherSuit = require 'iam.json_types.CipherSuit'
 local FileTransfer = require 'iam.json_types.FileTransfer'
-local Task = require 'iam.json_types.Task'
+local Task = require 'mdb.bmc.kepler.TaskService.TaskInterface'
 local Ipv4 = require 'iam.json_types.Ipv4'
 local Ipv6 = require 'iam.json_types.Ipv6'
 local Events = require 'iam.json_types.Events'
@@ -42,7 +42,7 @@ local AccountService = require 'iam.json_types.AccountService'
 local Role = require 'iam.json_types.Role'
 local Rule = require 'iam.json_types.Rule'
 local LocalAccountAuthN = require 'iam.json_types.LocalAccountAuthN'
-local ConfigManage = require 'iam.json_types.ConfigManage'
+local ConfigManage = require 'mdb.bmc.kepler.MicroComponent.ConfigManageInterface'
 local LLDPReceive = require 'iam.json_types.LLDPReceive'
 
 ---@class iam_client: BasicClient

@@ -210,10 +210,10 @@ end
 CertificateAuthentication.Enabled = TEnabled
 
 CertificateAuthentication.interface = mdb.register_interface('bmc.kepler.AccountService.CertificateAuthentication', {
-    Enabled = {'b', nil, false, false, false},
-    OCSPEnabled = {'b', nil, false, false, false},
-    InterChassisAuthEnabled = {'b', {'EMIT_CHANGE'}, false, false, false},
-    InterChassisValidation = {'s', {}, false, 'LLDP', false}
+    Enabled = {'b', nil, false, false},
+    OCSPEnabled = {'b', nil, false, false},
+    InterChassisAuthEnabled = {'b', {'EMIT_CHANGE'}, false, false},
+    InterChassisValidation = {'s', {}, false, 'LLDP'}
 }, {}, {})
 
 return CertificateAuthentication

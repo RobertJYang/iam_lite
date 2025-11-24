@@ -1,13 +1,13 @@
 {
     "name": "iam",
-    "version": "1.0.13",
+    "version": "1.0.14",
     "type": "application",
     "deployConfig": "security.service",
     "author": "Huawei",
     "license": "Mulan PSL v2",
     "description": "Identity and Access Management Module",
-    "codegen_policy": {
-        "version": "14"
+    "codeGenPolicy": {
+        "version": "19"
     },
     "dependencies": {
         "test": [

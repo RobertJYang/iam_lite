@@ -64,7 +64,6 @@ end
 
 LDAP.Enabled = TEnabled
 
-LDAP.interface = mdb.register_interface('bmc.kepler.AccountService.LDAP', {Enabled = {'b', nil, false, true, false}},
-    {}, {})
+LDAP.interface = mdb.register_interface('bmc.kepler.AccountService.LDAP', {Enabled = {'b', nil, false, true}}, {}, {})
 
 return LDAP

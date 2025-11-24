@@ -26,7 +26,7 @@ local remote_groups_db_class_types = require 'class.types.RemoteGroupsDB'
 local remote_group_class_types = require 'class.types.RemoteGroup'
 local certificate_authentication_class_types = require 'class.types.CertificateAuthentication'
 local session_service_intf_types = require 'iam.json_types.SessionService'
-local properties_intf_types = require 'iam.json_types.Properties'
+local properties_intf_types = require 'mdb.bmc.kepler.Object.PropertiesInterface'
 local session_intf_types = require 'iam.json_types.Session'
 local authentication_intf_types = require 'iam.json_types.Authentication'
 local rmcp_intf_types = require 'iam.json_types.RMCP'
@@ -94,24 +94,7 @@ local SessionService = {
                 ['validator'] = session_service_intf_types.ServiceEnabled
             }
         },
-        ['bmc.kepler.Object.Properties'] = {
-            ['ClassName'] = {
-                ['baseType'] = 'String',
-                ['readOnly'] = true,
-                ['validator'] = properties_intf_types.ClassName
-            },
-            ['ObjectName'] = {
-                ['baseType'] = 'String',
-                ['readOnly'] = true,
-                ['validator'] = properties_intf_types.ObjectName
-            },
-            ['ObjectIdentifier'] = {
-                ['baseType'] = 'Struct',
-                ['$ref'] = '#/defs/StructIdentifier',
-                ['readOnly'] = true,
-                ['validator'] = properties_intf_types.ObjectIdentifier
-            }
-        }
+        ['bmc.kepler.Object.Properties'] = mdb.OBJECT_PROPERTIES_INTERFACE_PROP_CONFIGS
     },
     ['mdb_classes'] = mdb.get_class_obj('/bmc/kepler/SessionService/:SessionType'),
     ['new_mdb_objects'] = mdb.new_objects_builder({
@@ -233,24 +216,7 @@ local Session = {
                 ['validator'] = session_intf_types.BrowserType
             }
         },
-        ['bmc.kepler.Object.Properties'] = {
-            ['ClassName'] = {
-                ['baseType'] = 'String',
-                ['readOnly'] = true,
-                ['validator'] = properties_intf_types.ClassName
-            },
-            ['ObjectName'] = {
-                ['baseType'] = 'String',
-                ['readOnly'] = true,
-                ['validator'] = properties_intf_types.ObjectName
-            },
-            ['ObjectIdentifier'] = {
-                ['baseType'] = 'Struct',
-                ['$ref'] = '#/defs/StructIdentifier',
-                ['readOnly'] = true,
-                ['validator'] = properties_intf_types.ObjectIdentifier
-            }
-        }
+        ['bmc.kepler.Object.Properties'] = mdb.OBJECT_PROPERTIES_INTERFACE_PROP_CONFIGS
     },
     ['mdb_method_configs'] = {
         ['bmc.kepler.SessionService.Session'] = {
@@ -411,24 +377,7 @@ local Authentication = {
             }
         },
         ['bmc.kepler.AccountService.Authentication.RMCP'] = {},
-        ['bmc.kepler.Object.Properties'] = {
-            ['ClassName'] = {
-                ['baseType'] = 'String',
-                ['readOnly'] = true,
-                ['validator'] = properties_intf_types.ClassName
-            },
-            ['ObjectName'] = {
-                ['baseType'] = 'String',
-                ['readOnly'] = true,
-                ['validator'] = properties_intf_types.ObjectName
-            },
-            ['ObjectIdentifier'] = {
-                ['baseType'] = 'Struct',
-                ['$ref'] = '#/defs/StructIdentifier',
-                ['readOnly'] = true,
-                ['validator'] = properties_intf_types.ObjectIdentifier
-            }
-        }
+        ['bmc.kepler.Object.Properties'] = mdb.OBJECT_PROPERTIES_INTERFACE_PROP_CONFIGS
     },
     ['mdb_method_configs'] = {
         ['bmc.kepler.AccountService.Authentication'] = {
@@ -519,8 +468,7 @@ local Authentication = {
                     ['AccountLockoutDuration'] = {['read'] = privilege.ReadOnly, ['write'] = privilege.SecurityMgmt},
                     ['AccountLockoutThreshold'] = {['read'] = privilege.ReadOnly, ['write'] = privilege.SecurityMgmt},
                     ['MaxAccountLockoutDuration'] = {['read'] = privilege.ReadOnly, ['write'] = privilege.SecurityMgmt},
-                    ['MaxAccountLockoutThreshold'] = {['read'] = privilege.ReadOnly,
-                        ['write'] = privilege.SecurityMgmt},
+                    ['MaxAccountLockoutThreshold'] = {['read'] = privilege.ReadOnly, ['write'] = privilege.SecurityMgmt},
                     ['AccountLockoutCounterResetAfter'] = {
                         ['read'] = privilege.ReadOnly,
                         ['write'] = privilege.SecurityMgmt
@@ -578,24 +526,7 @@ local Sessions = {
                 ['validator'] = sessions_intf_types.SsoEnabled
             }
         },
-        ['bmc.kepler.Object.Properties'] = {
-            ['ClassName'] = {
-                ['baseType'] = 'String',
-                ['readOnly'] = true,
-                ['validator'] = properties_intf_types.ClassName
-            },
-            ['ObjectName'] = {
-                ['baseType'] = 'String',
-                ['readOnly'] = true,
-                ['validator'] = properties_intf_types.ObjectName
-            },
-            ['ObjectIdentifier'] = {
-                ['baseType'] = 'Struct',
-                ['$ref'] = '#/defs/StructIdentifier',
-                ['readOnly'] = true,
-                ['validator'] = properties_intf_types.ObjectIdentifier
-            }
-        }
+        ['bmc.kepler.Object.Properties'] = mdb.OBJECT_PROPERTIES_INTERFACE_PROP_CONFIGS
     },
     ['mdb_method_configs'] = {
         ['bmc.kepler.SessionService.Sessions'] = {
@@ -720,11 +651,12 @@ local Sessions = {
     ['mdb_classes'] = mdb.get_class_obj('/bmc/kepler/SessionService/Sessions'),
     ['new_mdb_objects'] = mdb.new_objects_builder({
         ['bmc.kepler.SessionService.Sessions'] = {
-            ['property_defaults'] = {['ValidateSsoClient'] = false},
+            ['property_defaults'] = {['ValidateSsoClient'] = false, ['SsoEnabled'] = true},
             ['privileges'] = {
                 ['path'] = privilege.ReadOnly,
                 ['props'] = {
-                    ['ValidateSsoClient'] = {['read'] = privilege.ReadOnly, ['write'] = privilege.SecurityMgmt}
+                    ['ValidateSsoClient'] = {['read'] = privilege.ReadOnly, ['write'] = privilege.SecurityMgmt},
+                    ['SsoEnabled'] = {['read'] = privilege.ReadOnly, ['write'] = privilege.SecurityMgmt}
                 },
                 ['methods'] = {
                     ['NewSession'] = privilege.ConfigureSelf,
@@ -774,24 +706,7 @@ local LDAP = {
                 ['validator'] = ldap_intf_types.Enabled
             }
         },
-        ['bmc.kepler.Object.Properties'] = {
-            ['ClassName'] = {
-                ['baseType'] = 'String',
-                ['readOnly'] = true,
-                ['validator'] = properties_intf_types.ClassName
-            },
-            ['ObjectName'] = {
-                ['baseType'] = 'String',
-                ['readOnly'] = true,
-                ['validator'] = properties_intf_types.ObjectName
-            },
-            ['ObjectIdentifier'] = {
-                ['baseType'] = 'Struct',
-                ['$ref'] = '#/defs/StructIdentifier',
-                ['readOnly'] = true,
-                ['validator'] = properties_intf_types.ObjectIdentifier
-            }
-        }
+        ['bmc.kepler.Object.Properties'] = mdb.OBJECT_PROPERTIES_INTERFACE_PROP_CONFIGS
     },
     ['mdb_classes'] = mdb.get_class_obj('/bmc/kepler/AccountService/LDAP'),
     ['new_mdb_objects'] = mdb.new_objects_builder({
@@ -953,24 +868,7 @@ local LDAPController = {
                 ['validator'] = ldap_controller_intf_types.CertVerifyLevel
             }
         },
-        ['bmc.kepler.Object.Properties'] = {
-            ['ClassName'] = {
-                ['baseType'] = 'String',
-                ['readOnly'] = true,
-                ['validator'] = properties_intf_types.ClassName
-            },
-            ['ObjectName'] = {
-                ['baseType'] = 'String',
-                ['readOnly'] = true,
-                ['validator'] = properties_intf_types.ObjectName
-            },
-            ['ObjectIdentifier'] = {
-                ['baseType'] = 'Struct',
-                ['$ref'] = '#/defs/StructIdentifier',
-                ['readOnly'] = true,
-                ['validator'] = properties_intf_types.ObjectIdentifier
-            }
-        }
+        ['bmc.kepler.Object.Properties'] = mdb.OBJECT_PROPERTIES_INTERFACE_PROP_CONFIGS
     },
     ['mdb_method_configs'] = {
         ['bmc.kepler.AccountService.LDAP.LDAPController'] = {
@@ -1066,24 +964,7 @@ local Kerberos = {
                 ['validator'] = kerberos_intf_types.Realm
             }
         },
-        ['bmc.kepler.Object.Properties'] = {
-            ['ClassName'] = {
-                ['baseType'] = 'String',
-                ['readOnly'] = true,
-                ['validator'] = properties_intf_types.ClassName
-            },
-            ['ObjectName'] = {
-                ['baseType'] = 'String',
-                ['readOnly'] = true,
-                ['validator'] = properties_intf_types.ObjectName
-            },
-            ['ObjectIdentifier'] = {
-                ['baseType'] = 'Struct',
-                ['$ref'] = '#/defs/StructIdentifier',
-                ['readOnly'] = true,
-                ['validator'] = properties_intf_types.ObjectIdentifier
-            }
-        }
+        ['bmc.kepler.Object.Properties'] = mdb.OBJECT_PROPERTIES_INTERFACE_PROP_CONFIGS
     },
     ['mdb_method_configs'] = {
         ['bmc.kepler.AccountService.Kerberos'] = {
@@ -1140,24 +1021,7 @@ local RemoteGroups = {
                 ['validator'] = remote_groups_intf_types.AllowedLoginInterfaces
             }
         },
-        ['bmc.kepler.Object.Properties'] = {
-            ['ClassName'] = {
-                ['baseType'] = 'String',
-                ['readOnly'] = true,
-                ['validator'] = properties_intf_types.ClassName
-            },
-            ['ObjectName'] = {
-                ['baseType'] = 'String',
-                ['readOnly'] = true,
-                ['validator'] = properties_intf_types.ObjectName
-            },
-            ['ObjectIdentifier'] = {
-                ['baseType'] = 'Struct',
-                ['$ref'] = '#/defs/StructIdentifier',
-                ['readOnly'] = true,
-                ['validator'] = properties_intf_types.ObjectIdentifier
-            }
-        }
+        ['bmc.kepler.Object.Properties'] = mdb.OBJECT_PROPERTIES_INTERFACE_PROP_CONFIGS
     },
     ['mdb_method_configs'] = {
         ['bmc.kepler.AccountService.RemoteGroups'] = {
@@ -1346,24 +1210,7 @@ local RemoteGroup = {
                 ['validator'] = remote_group_intf_types.LoginInterface
             }
         },
-        ['bmc.kepler.Object.Properties'] = {
-            ['ClassName'] = {
-                ['baseType'] = 'String',
-                ['readOnly'] = true,
-                ['validator'] = properties_intf_types.ClassName
-            },
-            ['ObjectName'] = {
-                ['baseType'] = 'String',
-                ['readOnly'] = true,
-                ['validator'] = properties_intf_types.ObjectName
-            },
-            ['ObjectIdentifier'] = {
-                ['baseType'] = 'Struct',
-                ['$ref'] = '#/defs/StructIdentifier',
-                ['readOnly'] = true,
-                ['validator'] = properties_intf_types.ObjectIdentifier
-            }
-        }
+        ['bmc.kepler.Object.Properties'] = mdb.OBJECT_PROPERTIES_INTERFACE_PROP_CONFIGS
     },
     ['mdb_method_configs'] = {
         ['bmc.kepler.AccountService.RemoteGroup'] = {
@@ -1460,24 +1307,7 @@ local CertificateAuthentication = {
                 ['validator'] = certificate_authentication_intf_types.InterChassisValidation
             }
         },
-        ['bmc.kepler.Object.Properties'] = {
-            ['ClassName'] = {
-                ['baseType'] = 'String',
-                ['readOnly'] = true,
-                ['validator'] = properties_intf_types.ClassName
-            },
-            ['ObjectName'] = {
-                ['baseType'] = 'String',
-                ['readOnly'] = true,
-                ['validator'] = properties_intf_types.ObjectName
-            },
-            ['ObjectIdentifier'] = {
-                ['baseType'] = 'Struct',
-                ['$ref'] = '#/defs/StructIdentifier',
-                ['readOnly'] = true,
-                ['validator'] = properties_intf_types.ObjectIdentifier
-            }
-        }
+        ['bmc.kepler.Object.Properties'] = mdb.OBJECT_PROPERTIES_INTERFACE_PROP_CONFIGS
     },
     ['mdb_classes'] = mdb.get_class_obj('/bmc/kepler/AccountService/CertificateAuthentication'),
     ['new_mdb_objects'] = mdb.new_objects_builder({
