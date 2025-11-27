@@ -69,6 +69,7 @@ local role_cache_mdb = require 'interface.mdb.role_cache_mdb'
 local login_rule_cache = require 'domain.cache.login_rule_cache'
 local login_rule_cache_mdb = require 'interface.mdb.login_rule_cache_mdb'
 local ldap_config_ipmi = require 'interface.ipmi.ldap_config_ipmi'
+local reset = require 'mc.mdb.micro_component.reset'
 
 local IamApp = Class(IamService)
 
@@ -183,6 +184,9 @@ function IamApp:init()
 
     -- 初始化平滑重启接口
     self:init_reboot()
+
+    -- 初始化热复位重启接口
+    self:init_reset()
 
     -- 日志一键导出接口
     intf_debug.on_dump(function(...)
@@ -312,6 +316,35 @@ function IamApp:init_reboot()
     end)
 end
 
+function IamApp:init_reset()
+    reset.on_reset_prepare(function(...)
+        return self:on_reset_prepare(...)
+    end)
+    reset.on_reset_action(function(...)
+        return self:on_reset_action(...)
+    end)
+    reset.on_reset_cancel(function(...)
+        self:on_reset_cancel()
+    end)
+end
+
+function IamApp:on_reset_prepare()
+    self.session_service:delete_all_session(nil, IamEnum.SessionLogoutType.SessionKickout,
+        IamEnum.SessionType.All, IamEnum.IpType.All)
+    log:info('All sessions were deleted due to a warm reset')
+    return 0
+end
+
+function IamApp:on_reset_action()
+    log:info('iam has no extra action for reset')
+    return 0
+end
+
+function IamApp:n_reset_cancel()
+    log:info('iam has no extra cancel for reset')
+    return 0
+end
+
 function IamApp:on_reboot_prepare()
     log:info('Key updating must be ok before reboot')
     while true do
@@ -327,7 +360,7 @@ end
 
 function IamApp:on_reboot_action()
     log:info('iam has no extra action for reboot.')
-return 0
+    return 0
 end
 
 function IamApp:on_reboot_cancel()
