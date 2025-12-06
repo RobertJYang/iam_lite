@@ -335,10 +335,20 @@ function iam_client:GetManagerAccountManagerAccountObject(path_params)
             '/bmc/kepler/AccountService/Accounts/:ManagerAccountId', 'bmc.kepler.AccountService.ManagerAccount')
 end
 
+function iam_client:GetManagerAccountObjects()
+    return get_non_virtual_interface_objects(self:get_bus(), 'bmc.kepler.AccountService.ManagerAccount', true,
+        {'/bmc/kepler/AccountService/Accounts/:ManagerAccountId'})
+end
+
+function iam_client:ForeachManagerAccountObjects(cb)
+    return foreach_non_virtual_interface_objects(self:get_bus(), 'bmc.kepler.AccountService.ManagerAccount', cb, true,
+        {'/bmc/kepler/AccountService/Accounts/:ManagerAccountId'})
+end
+
 function iam_client:OnManagerAccountPropertiesChanged(cb, path_params)
     local path_namespace =
         path_params and ('/bmc/kepler/AccountService/Accounts/' .. path_params['ManagerAccountId']) or
-            '/bmc/kepler/AccountService/Accounts'
+            '/bmc/kepler/AccountService/Accounts/:ManagerAccountId'
     self.signal_slots[#self.signal_slots + 1] = subscribe_signal.on_properties_changed(self:get_bus(), path_namespace,
         cb, 'bmc.kepler.AccountService.ManagerAccount', {
             'UserName', 'RoleId', 'LastLoginIP', 'LastLoginTime', 'Privileges', 'Enabled', 'Locked', 'LoginInterface',
@@ -349,7 +359,7 @@ end
 function iam_client:OnManagerAccountInterfacesAdded(cb, path_params)
     local path_namespace =
         path_params and ('/bmc/kepler/AccountService/Accounts/' .. path_params['ManagerAccountId']) or
-            '/bmc/kepler/AccountService/Accounts'
+            '/bmc/kepler/AccountService/Accounts/:ManagerAccountId'
     self.signal_slots[#self.signal_slots + 1] = subscribe_signal.on_interfaces_added(self:get_bus(), path_namespace, cb,
         'bmc.kepler.AccountService.ManagerAccount')
 end
@@ -357,7 +367,7 @@ end
 function iam_client:OnManagerAccountInterfacesRemoved(cb, path_params)
     local path_namespace =
         path_params and ('/bmc/kepler/AccountService/Accounts/' .. path_params['ManagerAccountId']) or
-            '/bmc/kepler/AccountService/Accounts'
+            '/bmc/kepler/AccountService/Accounts/:ManagerAccountId'
     self.signal_slots[#self.signal_slots + 1] = subscribe_signal.on_interfaces_removed(self:get_bus(), path_namespace,
         cb, 'bmc.kepler.AccountService.ManagerAccount')
 end
@@ -390,23 +400,33 @@ function iam_client:GetRoleRoleObject(path_params)
             '/bmc/kepler/AccountService/Roles/:Id', 'bmc.kepler.AccountService.Role')
 end
 
+function iam_client:GetRoleObjects()
+    return get_non_virtual_interface_objects(self:get_bus(), 'bmc.kepler.AccountService.Role', true,
+        {'/bmc/kepler/AccountService/Roles/:Id'})
+end
+
+function iam_client:ForeachRoleObjects(cb)
+    return foreach_non_virtual_interface_objects(self:get_bus(), 'bmc.kepler.AccountService.Role', cb, true,
+        {'/bmc/kepler/AccountService/Roles/:Id'})
+end
+
 function iam_client:OnRolePropertiesChanged(cb, path_params)
     local path_namespace = path_params and ('/bmc/kepler/AccountService/Roles/' .. path_params['Id']) or
-                               '/bmc/kepler/AccountService/Roles'
+                               '/bmc/kepler/AccountService/Roles/:Id'
     self.signal_slots[#self.signal_slots + 1] = subscribe_signal.on_properties_changed(self:get_bus(), path_namespace,
         cb, 'bmc.kepler.AccountService.Role', {'RolePrivilege'})
 end
 
 function iam_client:OnRoleInterfacesAdded(cb, path_params)
     local path_namespace = path_params and ('/bmc/kepler/AccountService/Roles/' .. path_params['Id']) or
-                               '/bmc/kepler/AccountService/Roles'
+                               '/bmc/kepler/AccountService/Roles/:Id'
     self.signal_slots[#self.signal_slots + 1] = subscribe_signal.on_interfaces_added(self:get_bus(), path_namespace, cb,
         'bmc.kepler.AccountService.Role')
 end
 
 function iam_client:OnRoleInterfacesRemoved(cb, path_params)
     local path_namespace = path_params and ('/bmc/kepler/AccountService/Roles/' .. path_params['Id']) or
-                               '/bmc/kepler/AccountService/Roles'
+                               '/bmc/kepler/AccountService/Roles/:Id'
     self.signal_slots[#self.signal_slots + 1] = subscribe_signal.on_interfaces_removed(self:get_bus(), path_namespace,
         cb, 'bmc.kepler.AccountService.Role')
 end
@@ -417,23 +437,33 @@ function iam_client:GetRuleRuleObject(path_params)
             '/bmc/kepler/AccountService/Rules/:RuleId', 'bmc.kepler.AccountService.Rule')
 end
 
+function iam_client:GetRuleObjects()
+    return get_non_virtual_interface_objects(self:get_bus(), 'bmc.kepler.AccountService.Rule', true,
+        {'/bmc/kepler/AccountService/Rules/:RuleId'})
+end
+
+function iam_client:ForeachRuleObjects(cb)
+    return foreach_non_virtual_interface_objects(self:get_bus(), 'bmc.kepler.AccountService.Rule', cb, true,
+        {'/bmc/kepler/AccountService/Rules/:RuleId'})
+end
+
 function iam_client:OnRulePropertiesChanged(cb, path_params)
     local path_namespace = path_params and ('/bmc/kepler/AccountService/Rules/' .. path_params['RuleId']) or
-                               '/bmc/kepler/AccountService/Rules'
+                               '/bmc/kepler/AccountService/Rules/:RuleId'
     self.signal_slots[#self.signal_slots + 1] = subscribe_signal.on_properties_changed(self:get_bus(), path_namespace,
         cb, 'bmc.kepler.AccountService.Rule')
 end
 
 function iam_client:OnRuleInterfacesAdded(cb, path_params)
     local path_namespace = path_params and ('/bmc/kepler/AccountService/Rules/' .. path_params['RuleId']) or
-                               '/bmc/kepler/AccountService/Rules'
+                               '/bmc/kepler/AccountService/Rules/:RuleId'
     self.signal_slots[#self.signal_slots + 1] = subscribe_signal.on_interfaces_added(self:get_bus(), path_namespace, cb,
         'bmc.kepler.AccountService.Rule')
 end
 
 function iam_client:OnRuleInterfacesRemoved(cb, path_params)
     local path_namespace = path_params and ('/bmc/kepler/AccountService/Rules/' .. path_params['RuleId']) or
-                               '/bmc/kepler/AccountService/Rules'
+                               '/bmc/kepler/AccountService/Rules/:RuleId'
     self.signal_slots[#self.signal_slots + 1] = subscribe_signal.on_interfaces_removed(self:get_bus(), path_namespace,
         cb, 'bmc.kepler.AccountService.Rule')
 end

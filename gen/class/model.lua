@@ -214,7 +214,8 @@ local Session = {
                 ['readOnly'] = true,
                 ['privilege'] = {['read'] = {'ConfigureSelf'}, ['write'] = {'UserMgmt'}},
                 ['validator'] = session_intf_types.BrowserType
-            }
+            },
+            ['SystemId'] = {['baseType'] = 'U8', ['readOnly'] = true, ['validator'] = session_intf_types.SystemId}
         },
         ['bmc.kepler.Object.Properties'] = mdb.OBJECT_PROPERTIES_INTERFACE_PROP_CONFIGS
     },
@@ -245,7 +246,8 @@ local Session = {
                 ['Role'] = session_intf_types.Role.default[1],
                 ['Privileges'] = session_intf_types.Privileges.default[1],
                 ['AccountId'] = session_intf_types.AccountId.default[1],
-                ['BrowserType'] = session_intf_types.BrowserType.default[1]
+                ['BrowserType'] = session_intf_types.BrowserType.default[1],
+                ['SystemId'] = session_intf_types.SystemId.default[1]
             },
             ['privileges'] = {
                 ['path'] = privilege.ConfigureSelf,

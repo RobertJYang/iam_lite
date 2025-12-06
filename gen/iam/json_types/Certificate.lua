@@ -15,8 +15,22 @@
 local validate = require 'mc.validate'
 local utils = require 'mc.utils'
 local mdb = require 'mc.mdb'
+local create_enum_type = require 'mc.enum'
 
 local Certificate = {}
+
+---@class Certificate.CertificateUsageType: Enum
+local ECertificateUsageType = create_enum_type('CertificateUsageType')
+ECertificateUsageType.default = ECertificateUsageType.new(2147483647)
+ECertificateUsageType.struct = nil
+ECertificateUsageType.ManagerCACertificate = ECertificateUsageType.new(0)
+ECertificateUsageType.ManagerSSLCertificate = ECertificateUsageType.new(1)
+ECertificateUsageType.ManagerAccountCertificate = ECertificateUsageType.new(2)
+ECertificateUsageType.ManagerCMPCertificate = ECertificateUsageType.new(3)
+ECertificateUsageType.ManagerFirmwareCertificate = ECertificateUsageType.new(4)
+ECertificateUsageType.TrustedComponentCertificate = ECertificateUsageType.new(5)
+
+Certificate.CertificateUsageType = ECertificateUsageType
 
 ---@class Certificate.GetCertificateStringRsp
 ---@field CertificateString string

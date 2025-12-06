@@ -216,7 +216,7 @@ end
 function IamApp:collection_garbage_init()
     skynet.fork_loop({ count = 0 }, function ()
         while true do
-            skynet.sleep(300)
+            skynet.sleep(20 * 100)
             collectgarbage('collect')
         end
     end)
@@ -359,6 +359,7 @@ function IamApp:on_reboot_prepare()
 end
 
 function IamApp:on_reboot_action()
+    self.authentication_service:disable_account_lock_alarm_on_restart()
     log:info('iam has no extra action for reboot.')
     return 0
 end

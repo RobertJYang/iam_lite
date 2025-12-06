@@ -1,6 +1,6 @@
 {
     "name": "iam",
-    "version": "1.0.15",
+    "version": "1.0.16",
     "type": "application",
     "deployConfig": "security.service",
     "author": "Huawei",
@@ -54,7 +54,7 @@
                 "conan": "frudata/[>=1.60.0]"
             },
             {
-                "conan": "account/[>=1.10.28]"
+                "conan": "account/[>=1.100.10]"
             },
             {
                 "conan": "libmc4lua/[>=1.70.4]"
@@ -63,9 +63,6 @@
         "build": [
             {
                 "conan": "libmc4lua/[>=1.60.0]"
-            },
-            {
-                "conan": "libiam/[>=1.90.1]"
             }
         ]
     },
