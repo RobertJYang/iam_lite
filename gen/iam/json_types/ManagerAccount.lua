@@ -15,8 +15,86 @@
 local validate = require 'mc.validate'
 local utils = require 'mc.utils'
 local mdb = require 'mc.mdb'
+local create_enum_type = require 'mc.enum'
 
 local ManagerAccount = {}
+
+---@class ManagerAccount.EnumLoginRuleIds: Enum
+local EEnumLoginRuleIds = create_enum_type('EnumLoginRuleIds')
+EEnumLoginRuleIds.default = EEnumLoginRuleIds.new(2147483647)
+EEnumLoginRuleIds.struct = nil
+EEnumLoginRuleIds.Rule_Invalid = EEnumLoginRuleIds.new(0)
+EEnumLoginRuleIds.Rule1 = EEnumLoginRuleIds.new(1)
+EEnumLoginRuleIds.Rule2 = EEnumLoginRuleIds.new(2)
+EEnumLoginRuleIds.Rule3 = EEnumLoginRuleIds.new(4)
+
+ManagerAccount.EnumLoginRuleIds = EEnumLoginRuleIds
+
+---@class ManagerAccount.EnumLoginInterface: Enum
+local EEnumLoginInterface = create_enum_type('EnumLoginInterface')
+EEnumLoginInterface.default = EEnumLoginInterface.new(2147483647)
+EEnumLoginInterface.struct = nil
+EEnumLoginInterface.Invalid = EEnumLoginInterface.new(0)
+EEnumLoginInterface.Web = EEnumLoginInterface.new(1)
+EEnumLoginInterface.SNMP = EEnumLoginInterface.new(2)
+EEnumLoginInterface.IPMI = EEnumLoginInterface.new(4)
+EEnumLoginInterface.SSH = EEnumLoginInterface.new(8)
+EEnumLoginInterface.SFTP = EEnumLoginInterface.new(16)
+EEnumLoginInterface.Local = EEnumLoginInterface.new(64)
+EEnumLoginInterface.Redfish = EEnumLoginInterface.new(128)
+
+ManagerAccount.EnumLoginInterface = EEnumLoginInterface
+
+---@class ManagerAccount.EnumAccountType: Enum
+local EEnumAccountType = create_enum_type('EnumAccountType')
+EEnumAccountType.default = EEnumAccountType.new(2147483647)
+EEnumAccountType.struct = nil
+EEnumAccountType.Local = EEnumAccountType.new(0)
+EEnumAccountType.LDAP = EEnumAccountType.new(1)
+EEnumAccountType.Kerberos = EEnumAccountType.new(2)
+EEnumAccountType.VNC = EEnumAccountType.new(3)
+EEnumAccountType.KVM = EEnumAccountType.new(4)
+EEnumAccountType.KerberosSSO = EEnumAccountType.new(5)
+EEnumAccountType.IPMI_INNER = EEnumAccountType.new(6)
+
+ManagerAccount.EnumAccountType = EEnumAccountType
+
+---@class ManagerAccount.RoleType: Enum
+local ERoleType = create_enum_type('RoleType')
+ERoleType.default = ERoleType.new(2147483647)
+ERoleType.struct = nil
+ERoleType.NoAccess = ERoleType.new(0)
+ERoleType.CommonUser = ERoleType.new(2)
+ERoleType.Operator = ERoleType.new(3)
+ERoleType.Administrator = ERoleType.new(4)
+ERoleType.CustomRole1 = ERoleType.new(5)
+ERoleType.CustomRole2 = ERoleType.new(6)
+ERoleType.CustomRole3 = ERoleType.new(7)
+ERoleType.CustomRole4 = ERoleType.new(8)
+ERoleType.CustomRole5 = ERoleType.new(9)
+ERoleType.CustomRole6 = ERoleType.new(10)
+ERoleType.CustomRole7 = ERoleType.new(11)
+ERoleType.CustomRole8 = ERoleType.new(12)
+ERoleType.CustomRole9 = ERoleType.new(13)
+ERoleType.CustomRole10 = ERoleType.new(14)
+ERoleType.CustomRole11 = ERoleType.new(15)
+ERoleType.CustomRole12 = ERoleType.new(16)
+ERoleType.CustomRole13 = ERoleType.new(17)
+ERoleType.CustomRole14 = ERoleType.new(18)
+ERoleType.CustomRole15 = ERoleType.new(19)
+ERoleType.CustomRole16 = ERoleType.new(20)
+
+ManagerAccount.RoleType = ERoleType
+
+---@class ManagerAccount.EnumLoginPolicy: Enum
+local EEnumLoginPolicy = create_enum_type('EnumLoginPolicy')
+EEnumLoginPolicy.default = EEnumLoginPolicy.new(2147483647)
+EEnumLoginPolicy.struct = nil
+EEnumLoginPolicy.LP_Null = EEnumLoginPolicy.new(0)
+EEnumLoginPolicy.LP_PromptPasswordReset = EEnumLoginPolicy.new(1)
+EEnumLoginPolicy.LP_ForcePasswordReset = EEnumLoginPolicy.new(2)
+
+ManagerAccount.EnumLoginPolicy = EEnumLoginPolicy
 
 ---@class ManagerAccount.SetLastLoginRsp
 ---@field Result integer
@@ -583,7 +661,8 @@ ManagerAccount.interface = mdb.register_interface('bmc.kepler.AccountService.Man
     LastLoginInterface = {'s', nil, true, nil},
     FirstLoginPolicy = {'y', nil, false, 2},
     Privileges = {'as', nil, true, nil},
-    LoginInterface = {'as', nil, false, nil}
+    LoginInterface = {'as', nil, false, nil},
+    IsOnline = {'b', {['emitsChangedSignal'] = 'false'}, false, false}
 }, {
     Delete = {'a{ss}', '', TDeleteReq, TDeleteRsp},
     ChangePwd = {'a{ss}ay', '', TChangePwdReq, TChangePwdRsp},

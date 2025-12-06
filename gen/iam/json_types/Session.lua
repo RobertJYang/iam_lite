@@ -18,6 +18,52 @@ local mdb = require 'mc.mdb'
 
 local Session = {}
 
+---@class Session.SystemId
+---@field SystemId integer
+local TSystemId = {}
+TSystemId.__index = TSystemId
+TSystemId.group = {}
+
+local function TSystemId_from_obj(obj)
+    return setmetatable(obj, TSystemId)
+end
+
+function TSystemId.new(SystemId)
+    return TSystemId_from_obj({SystemId = SystemId})
+end
+---@param obj Session.SystemId
+function TSystemId:init_from_obj(obj)
+    self.SystemId = obj.SystemId
+end
+
+function TSystemId:remove_error_props(errs, obj)
+    utils.remove_obj_error_property(obj, errs, TSystemId.group)
+end
+
+TSystemId.from_obj = TSystemId_from_obj
+
+TSystemId.proto_property = {'SystemId'}
+
+TSystemId.default = {0}
+
+TSystemId.struct = {{name = 'SystemId', is_array = false, struct = nil}}
+
+function TSystemId:validate(prefix, errs, need_convert)
+    prefix = prefix or ''
+
+    validate.Optional(prefix .. 'SystemId', self.SystemId, 'uint8', true, errs, need_convert)
+
+    TSystemId:remove_error_props(errs, self)
+    validate.CheckUnknowProperty(self, TSystemId.proto_property, errs, need_convert)
+    return self
+end
+
+function TSystemId:unpack(_)
+    return self.SystemId
+end
+
+Session.SystemId = TSystemId
+
 ---@class Session.BrowserType
 ---@field BrowserType integer
 local TBrowserType = {}
@@ -764,7 +810,8 @@ Session.interface = mdb.register_interface('bmc.kepler.SessionService.Session', 
     Role = {'as', nil, true, nil},
     Privileges = {'as', nil, true, nil},
     AccountId = {'s', nil, true, nil},
-    BrowserType = {'y', nil, true, nil}
+    BrowserType = {'y', nil, true, nil},
+    SystemId = {'y', nil, true, nil}
 }, {SessionDelete = {'a{ss}y', '', TSessionDeleteReq, TSessionDeleteRsp}}, {})
 
 return Session
