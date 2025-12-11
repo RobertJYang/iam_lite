@@ -215,7 +215,12 @@ local Session = {
                 ['privilege'] = {['read'] = {'ConfigureSelf'}, ['write'] = {'UserMgmt'}},
                 ['validator'] = session_intf_types.BrowserType
             },
-            ['SystemId'] = {['baseType'] = 'U8', ['readOnly'] = true, ['validator'] = session_intf_types.SystemId}
+            ['SystemId'] = {
+                ['baseType'] = 'U8',
+                ['readOnly'] = true,
+                ['privilege'] = {['read'] = {'ReadOnly'}},
+                ['validator'] = session_intf_types.SystemId
+            }
         },
         ['bmc.kepler.Object.Properties'] = mdb.OBJECT_PROPERTIES_INTERFACE_PROP_CONFIGS
     },
@@ -265,7 +270,8 @@ local Session = {
                     ['Role'] = {['read'] = privilege.ConfigureSelf, ['write'] = privilege.UserMgmt},
                     ['Privileges'] = {['read'] = privilege.ConfigureSelf, ['write'] = privilege.UserMgmt},
                     ['AccountId'] = {['read'] = privilege.ConfigureSelf, ['write'] = privilege.UserMgmt},
-                    ['BrowserType'] = {['read'] = privilege.ConfigureSelf, ['write'] = privilege.UserMgmt}
+                    ['BrowserType'] = {['read'] = privilege.ConfigureSelf, ['write'] = privilege.UserMgmt},
+                    ['SystemId'] = {['read'] = privilege.ReadOnly}
                 },
                 ['methods'] = {['SessionDelete'] = privilege.ConfigureSelf}
             },
