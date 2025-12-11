@@ -148,6 +148,12 @@
                             "read": ["ConfigureSelf"],
                             "write": ["UserMgmt"]
                         }
+                    },
+                    "SystemId": {
+                        "privilege": {
+                            "read": ["ReadOnly"]
+                        },
+                        "default": 0
                     }
                 },
                 "methods": {

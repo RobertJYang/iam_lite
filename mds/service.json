@@ -1,6 +1,6 @@
 {
     "name": "iam",
-    "version": "1.0.17",
+    "version": "1.0.18",
     "type": "application",
     "deployConfig": "security.service",
     "author": "Huawei",
@@ -206,6 +206,12 @@
             "interface": "bmc.kepler.Managers.LLDPReceive",
             "properties": {},
             "description": "支持收取LLDP报文用于校验板间通信"
+        },
+        {
+            "path": "/bmc/kepler/Managers/:Id/SOC/Env",
+            "interface": "bmc.kepler.Managers.SOC.Env",
+            "properties": {},
+            "description": "支持获取多系统的system id"
         }
     ]
 }

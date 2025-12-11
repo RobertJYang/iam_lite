@@ -44,6 +44,7 @@ local Rule = require 'iam.json_types.Rule'
 local LocalAccountAuthN = require 'iam.json_types.LocalAccountAuthN'
 local ConfigManage = require 'mdb.bmc.kepler.MicroComponent.ConfigManageInterface'
 local LLDPReceive = require 'iam.json_types.LLDPReceive'
+local Env = require 'iam.json_types.Env'
 
 ---@class iam_client: BasicClient
 local iam_client = class(app_base.Client)
@@ -503,6 +504,36 @@ end
 function iam_client:OnLLDPReceiveInterfacesRemoved(cb)
     self.signal_slots[#self.signal_slots + 1] = subscribe_signal.on_interfaces_removed(self:get_bus(), '/bmc', cb,
         'bmc.kepler.Managers.LLDPReceive')
+end
+
+function iam_client:GetChipEnvEnvObject(path_params)
+    return mdb.try_get_object(self:get_bus(),
+        path_params and ('/bmc/kepler/Managers/' .. path_params['ManagerId'] .. '/SOC/Env') or
+            '/bmc/kepler/Managers/:ManagerId/SOC/Env', 'bmc.kepler.Managers.SOC.Env')
+end
+
+function iam_client:GetEnvObjects()
+    return get_non_virtual_interface_objects(self:get_bus(), 'bmc.kepler.Managers.SOC.Env', true,
+        {'/bmc/kepler/Managers/:ManagerId/SOC/Env'})
+end
+
+function iam_client:ForeachEnvObjects(cb)
+    return foreach_non_virtual_interface_objects(self:get_bus(), 'bmc.kepler.Managers.SOC.Env', cb, true,
+        {'/bmc/kepler/Managers/:ManagerId/SOC/Env'})
+end
+
+function iam_client:OnEnvInterfacesAdded(cb, path_params)
+    local path_namespace = path_params and ('/bmc/kepler/Managers/' .. path_params['ManagerId'] .. '/SOC/Env') or
+                               '/bmc/kepler/Managers/:ManagerId/SOC/Env'
+    self.signal_slots[#self.signal_slots + 1] = subscribe_signal.on_interfaces_added(self:get_bus(), path_namespace, cb,
+        'bmc.kepler.Managers.SOC.Env')
+end
+
+function iam_client:OnEnvInterfacesRemoved(cb, path_params)
+    local path_namespace = path_params and ('/bmc/kepler/Managers/' .. path_params['ManagerId'] .. '/SOC/Env') or
+                               '/bmc/kepler/Managers/:ManagerId/SOC/Env'
+    self.signal_slots[#self.signal_slots + 1] = subscribe_signal.on_interfaces_removed(self:get_bus(), path_namespace,
+        cb, 'bmc.kepler.Managers.SOC.Env')
 end
 
 ---@param AccountId integer
