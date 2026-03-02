@@ -1,3 +1,6 @@
+-- verison: 1.10.0 2026.3.9
+  * 扩展browsertype的枚举类型
+
 -- verison: 1.0.18 2025.12.11
   * 同步新增资源属性SystemId
 

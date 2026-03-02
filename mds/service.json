@@ -1,6 +1,6 @@
 {
     "name": "iam",
-    "version": "1.0.18",
+    "version": "1.10.0",
     "type": "application",
     "deployConfig": "security.service",
     "author": "Huawei",
@@ -21,7 +21,7 @@
                 "conan": "maca/[>=1.50.0]"
             },
             {
-                "conan": "rmcpd/[>=1.90.1 <=1.90.70]"
+                "conan": "rmcpd/[>=1.90.1]"
             },
             {
                 "conan": "key_mgmt/[>=1.26.0]"
@@ -58,6 +58,12 @@
             },
             {
                 "conan": "libmc4lua/[>=1.70.4]"
+            },
+            {
+                "conan": "openldap/2.6.10+openubmc_02"
+            },
+            {
+                "conan": "cyrus_sasl/2.1.28-h1.computing.ibmc.r1_001"
             }
         ],
         "build": [
