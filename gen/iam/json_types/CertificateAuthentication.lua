@@ -55,8 +55,8 @@ function TInterChassisValidation:validate(prefix, errs, need_convert)
         need_convert)
 
     if self.InterChassisValidation ~= nil then
-        validate.Enum(prefix .. 'InterChassisValidation', self.InterChassisValidation, '', {'None', 'LLDP'}, errs,
-            need_convert)
+        validate.Enum(prefix .. 'InterChassisValidation', self.InterChassisValidation, '', {'None', 'LLDP', 'Static'},
+            errs, need_convert)
     end
 
     TInterChassisValidation:remove_error_props(errs, self)
@@ -209,11 +209,123 @@ end
 
 CertificateAuthentication.Enabled = TEnabled
 
+---@class CertificateAuthentication.ManageInterChassisWhitelistRsp
+---@field List string[]
+local TManageInterChassisWhitelistRsp = {}
+TManageInterChassisWhitelistRsp.__index = TManageInterChassisWhitelistRsp
+TManageInterChassisWhitelistRsp.group = {}
+
+local function TManageInterChassisWhitelistRsp_from_obj(obj)
+    return setmetatable(obj, TManageInterChassisWhitelistRsp)
+end
+
+function TManageInterChassisWhitelistRsp.new(List)
+    return TManageInterChassisWhitelistRsp_from_obj({List = List})
+end
+---@param obj CertificateAuthentication.ManageInterChassisWhitelistRsp
+function TManageInterChassisWhitelistRsp:init_from_obj(obj)
+    self.List = obj.List
+end
+
+function TManageInterChassisWhitelistRsp:remove_error_props(errs, obj)
+    utils.remove_obj_error_property(obj, errs, TManageInterChassisWhitelistRsp.group)
+end
+
+TManageInterChassisWhitelistRsp.from_obj = TManageInterChassisWhitelistRsp_from_obj
+
+TManageInterChassisWhitelistRsp.proto_property = {'List'}
+
+TManageInterChassisWhitelistRsp.default = {{}}
+
+TManageInterChassisWhitelistRsp.struct = {{name = 'List', is_array = true, struct = nil}}
+
+function TManageInterChassisWhitelistRsp:validate(prefix, errs, need_convert)
+    prefix = prefix or ''
+
+    validate.OptionalArray(prefix .. 'List', self.List, 'string', false, errs, need_convert)
+
+    TManageInterChassisWhitelistRsp:remove_error_props(errs, self)
+    validate.CheckUnknowProperty(self, TManageInterChassisWhitelistRsp.proto_property, errs, need_convert)
+    return self
+end
+
+function TManageInterChassisWhitelistRsp:unpack(_)
+    return self.List
+end
+
+CertificateAuthentication.ManageInterChassisWhitelistRsp = TManageInterChassisWhitelistRsp
+
+---@class CertificateAuthentication.ManageInterChassisWhitelistReq
+---@field Operation string
+---@field Type string
+---@field Item string
+local TManageInterChassisWhitelistReq = {}
+TManageInterChassisWhitelistReq.__index = TManageInterChassisWhitelistReq
+TManageInterChassisWhitelistReq.group = {}
+
+local function TManageInterChassisWhitelistReq_from_obj(obj)
+    return setmetatable(obj, TManageInterChassisWhitelistReq)
+end
+
+function TManageInterChassisWhitelistReq.new(Operation, Type, Item)
+    return TManageInterChassisWhitelistReq_from_obj({Operation = Operation, Type = Type, Item = Item})
+end
+---@param obj CertificateAuthentication.ManageInterChassisWhitelistReq
+function TManageInterChassisWhitelistReq:init_from_obj(obj)
+    self.Operation = obj.Operation
+    self.Type = obj.Type
+    self.Item = obj.Item
+end
+
+function TManageInterChassisWhitelistReq:remove_error_props(errs, obj)
+    utils.remove_obj_error_property(obj, errs, TManageInterChassisWhitelistReq.group)
+end
+
+TManageInterChassisWhitelistReq.from_obj = TManageInterChassisWhitelistReq_from_obj
+
+TManageInterChassisWhitelistReq.proto_property = {'Operation', 'Type', 'Item'}
+
+TManageInterChassisWhitelistReq.default = {'', '', ''}
+
+TManageInterChassisWhitelistReq.struct = {
+    {name = 'Operation', is_array = false, struct = nil}, {name = 'Type', is_array = false, struct = nil},
+    {name = 'Item', is_array = false, struct = nil}
+}
+
+function TManageInterChassisWhitelistReq:validate(prefix, errs, need_convert)
+    prefix = prefix or ''
+
+    validate.Optional(prefix .. 'Operation', self.Operation, 'string', false, errs, need_convert)
+    validate.Optional(prefix .. 'Type', self.Type, 'string', false, errs, need_convert)
+    validate.Optional(prefix .. 'Item', self.Item, 'string', false, errs, need_convert)
+
+    if self.Operation ~= nil then
+        validate.Enum(prefix .. 'Operation', self.Operation, '', {'Get', 'Add', 'Remove'}, errs, need_convert)
+    end
+    if self.Type ~= nil then
+        validate.Enum(prefix .. 'Type', self.Type, '', {'IP'}, errs, need_convert)
+    end
+    if self.Item ~= nil then
+        validate.lens(prefix .. 'Item', self.Item, nil, 500, errs, need_convert)
+    end
+
+    TManageInterChassisWhitelistReq:remove_error_props(errs, self)
+    validate.CheckUnknowProperty(self, TManageInterChassisWhitelistReq.proto_property, errs, need_convert)
+    return self
+end
+
+function TManageInterChassisWhitelistReq:unpack(_)
+    return self.Operation, self.Type, self.Item
+end
+
+CertificateAuthentication.ManageInterChassisWhitelistReq = TManageInterChassisWhitelistReq
+
 CertificateAuthentication.interface = mdb.register_interface('bmc.kepler.AccountService.CertificateAuthentication', {
     Enabled = {'b', nil, false, false},
     OCSPEnabled = {'b', nil, false, false},
     InterChassisAuthEnabled = {'b', {'EMIT_CHANGE'}, false, false},
     InterChassisValidation = {'s', {}, false, 'LLDP'}
-}, {}, {})
+}, {ManageInterChassisWhitelist = {'a{ss}sss', 'as', TManageInterChassisWhitelistReq, TManageInterChassisWhitelistRsp}},
+    {})
 
 return CertificateAuthentication
