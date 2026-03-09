@@ -326,7 +326,9 @@
         },
         "NewSessionBrowserType": {
             "MutualAuth": 0,
-            "InterChassis": 1
+            "InterChassis": 1,
+            "InterChassisRest": 2,
+            "InterChassisSsh": 3
         }
     }
 }
