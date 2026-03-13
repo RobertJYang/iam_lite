@@ -30,6 +30,7 @@ local remote_group_service = require 'service.remote_group_service'
 local remote_group_collection = require 'domain.remote_group.remote_group_collection'
 local remote_groups_config = require 'domain.remote_groups_config'
 local certificate_authentication = require 'domain.certificate_authentication'
+local access_service = require 'service.access_service'
 local ldap_authentication = require 'service.ldap_authentication'
 local object_manage = require 'mc.mdb.object_manage'
 local iam_utils = require 'infrastructure.iam_utils'
@@ -91,7 +92,9 @@ local function update_config()
         ['SHM_TMP_PATH'] = true,
         ['KRB_KEYTABLE_SHM_PATH'] = true,
         ['WEAK_PWDDICT_FILE_SHM_PATH'] = true,
-        ['SSH_PUBLIC_KEY_TEMP_FILE'] = true
+        ['SSH_PUBLIC_KEY_TEMP_FILE'] = true,
+        ['ACCESS_CONFIG_FILE'] = true,
+        ['IP_LOCK_PATH'] = true
     }
     for config_key, config_value in pairs(user_config) do
         local sn_value = skynet.getenv(config_key)
@@ -268,6 +271,7 @@ function IamApp:service_authentication_init()
     self.ldap_authentication = ldap_authentication.new(self.bus, self.db)
     self.certificate_authentication = certificate_authentication.new(self.db)
     self.certificate_authentication_mdb = certificate_authentication_mdb.new(self.bus)
+    self.access_service = access_service.new(self.authentication_service, self.certificate_authentication)
 end
 
 function IamApp:service_session_init()
