@@ -65,6 +65,7 @@ local authentication_config = require 'domain.authentication_config'
 local account_cache_mdb = require 'interface.mdb.account_cache_mdb'
 local account_service_cache = require 'domain.cache.account_service_cache'
 local account_service_cache_mdb = require 'interface.mdb.account_service_cache_mdb'
+local account_policy_cache = require 'interface.mdb.account_policy_cache_mdb'
 local role_cache = require 'domain.cache.role_cache'
 local role_cache_mdb = require 'interface.mdb.role_cache_mdb'
 local login_rule_cache = require 'domain.cache.login_rule_cache'
@@ -255,6 +256,7 @@ function IamApp:service_account_init()
     self.login_rule_cache_mdb = login_rule_cache_mdb.new(self.bus, self.login_rule_cache)
     self.account_cache_mdb = account_cache_mdb.new(self.bus, self.account_cache, self.account_lock)
     self.account_service_cache_mdb = account_service_cache_mdb.new(self.bus, self.account_service_cache)
+    self.account_policy_cache = account_policy_cache.new()
 end
 
 function IamApp:service_authentication_init()

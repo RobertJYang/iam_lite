@@ -1309,13 +1309,25 @@ local CertificateAuthentication = {
                 ['default'] = 'LLDP',
                 ['readOnly'] = false,
                 ['options'] = {['emitsChangedSignal'] = 'false'},
-                ['enum'] = {'None', 'LLDP'},
+                ['enum'] = {'None', 'LLDP', 'Static'},
                 ['usage'] = {'PoweroffPer'},
                 ['privilege'] = {['read'] = {'ReadOnly'}, ['write'] = {'UserMgmt'}},
                 ['validator'] = certificate_authentication_intf_types.InterChassisValidation
             }
         },
         ['bmc.kepler.Object.Properties'] = mdb.OBJECT_PROPERTIES_INTERFACE_PROP_CONFIGS
+    },
+    ['mdb_method_configs'] = {
+        ['bmc.kepler.AccountService.CertificateAuthentication'] = {
+            ['ManageInterChassisWhitelist'] = {
+                ['req'] = {
+                    {['baseType'] = 'String', ['enum'] = {'Get', 'Add', 'Remove'}, ['param'] = 'Operation'},
+                    {['baseType'] = 'String', ['enum'] = {'IP'}, ['param'] = 'Type'},
+                    {['baseType'] = 'String', ['maxLength'] = 500, ['param'] = 'Item'}
+                },
+                ['rsp'] = {{['baseType'] = 'String[]', ['param'] = 'List'}}
+            }
+        }
     },
     ['mdb_classes'] = mdb.get_class_obj('/bmc/kepler/AccountService/CertificateAuthentication'),
     ['new_mdb_objects'] = mdb.new_objects_builder({
@@ -1568,6 +1580,18 @@ function M.ImplRemoteGroupRemoteGroupDelete(cb)
     class('RemoteGroup')['bmc.kepler.AccountService.RemoteGroup'].Delete = function(obj, ctx, ...)
         local req = remote_group_intf_types.DeleteReq.new(...):validate(nil, nil, true)
         local rsp = remote_group_intf_types.DeleteRsp.new(cb(obj, ctx, req:unpack())):validate()
+        return rsp:unpack(true)
+    end
+end
+
+-- The callback needs to be registered during app initialization
+function M.ImplCertificateAuthenticationCertificateAuthenticationManageInterChassisWhitelist(cb)
+    class('CertificateAuthentication')['bmc.kepler.AccountService.CertificateAuthentication']
+        .ManageInterChassisWhitelist = function(obj, ctx, ...)
+        local req = certificate_authentication_intf_types.ManageInterChassisWhitelistReq.new(...):validate(nil, nil,
+            true)
+        local rsp =
+            certificate_authentication_intf_types.ManageInterChassisWhitelistRsp.new(cb(obj, ctx, req:unpack())):validate()
         return rsp:unpack(true)
     end
 end

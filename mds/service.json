@@ -1,6 +1,6 @@
 {
     "name": "iam",
-    "version": "1.10.1",
+    "version": "1.10.2",
     "type": "application",
     "deployConfig": "security.service",
     "author": "Huawei",
@@ -175,6 +175,13 @@
                 "InitialPasswordNeedModify": ["subscribe"]
             },
             "description": "用户服务接口，用于缓存用户相关配置信息"
+        },
+        {
+            "path": "/bmc/kepler/AccountService/AccountPolicies/:AccountType",
+            "interface": "bmc.kepler.AccountService.AccountPolicy",
+            "properties": {
+                "Visible": ["subscribe"]
+            }
         },
         {
             "path": "/bmc/kepler/AccountService/Roles/:Id",

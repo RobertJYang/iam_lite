@@ -145,14 +145,41 @@ function iam_service:CreateSession(SessionId, prop_setting_cb)
     return object_manage.create_object('Session', path, path, prop_setting_cb)
 end
 
+function iam_service:CreateAuthentication(prop_setting_cb)
+    return object_manage.create_object('Authentication', 'Authentication_0',
+        '/bmc/kepler/AccountService/Authentication', prop_setting_cb)
+end
+
+function iam_service:CreateSessions(prop_setting_cb)
+    return object_manage.create_object('Sessions', 'Sessions_0', '/bmc/kepler/SessionService/Sessions', prop_setting_cb)
+end
+
+function iam_service:CreateLDAP(prop_setting_cb)
+    return object_manage.create_object('LDAP', 'LDAP_0', '/bmc/kepler/AccountService/LDAP', prop_setting_cb)
+end
+
 function iam_service:CreateLDAPController(ControllerId, prop_setting_cb)
     local path = '/bmc/kepler/AccountService/LDAP/LDAPController/' .. ControllerId
     return object_manage.create_object('LDAPController', path, path, prop_setting_cb)
 end
 
+function iam_service:CreateKerberos(prop_setting_cb)
+    return object_manage.create_object('Kerberos', 'Kerberos_0', '/bmc/kepler/AccountService/Kerberos', prop_setting_cb)
+end
+
+function iam_service:CreateRemoteGroups(prop_setting_cb)
+    return object_manage.create_object('RemoteGroups', 'RemoteGroups_0', '/bmc/kepler/AccountService/RemoteGroups',
+        prop_setting_cb)
+end
+
 function iam_service:CreateRemoteGroup(Id, prop_setting_cb)
     local path = '/bmc/kepler/AccountService/RemoteGroups/' .. Id
     return object_manage.create_object('RemoteGroup', path, path, prop_setting_cb)
+end
+
+function iam_service:CreateCertificateAuthentication(prop_setting_cb)
+    return object_manage.create_object('CertificateAuthentication', 'CertificateAuthentication_0',
+        '/bmc/kepler/AccountService/CertificateAuthentication', prop_setting_cb)
 end
 
 function iam_service:ImplSessionSessionSessionDelete(cb)
@@ -247,6 +274,10 @@ function iam_service:ImplRemoteGroupRemoteGroupDelete(cb)
     model.ImplRemoteGroupRemoteGroupDelete(cb)
 end
 
+function iam_service:ImplCertificateAuthenticationCertificateAuthenticationManageInterChassisWhitelist(cb)
+    model.ImplCertificateAuthenticationCertificateAuthenticationManageInterChassisWhitelist(cb)
+end
+
 function iam_service:get_bus()
     return self.bus
 end
@@ -286,30 +317,6 @@ end
 
 function iam_service:init()
     iam_service.super.init(self)
-    object_manage.create_object('Authentication', '/bmc/kepler/AccountService/Authentication',
-        '/bmc/kepler/AccountService/Authentication', function(obj)
-            obj.ObjectName = 'Authentication_0'
-        end)
-    object_manage.create_object('Sessions', '/bmc/kepler/SessionService/Sessions',
-        '/bmc/kepler/SessionService/Sessions', function(obj)
-            obj.ObjectName = 'Sessions_0'
-        end)
-    object_manage.create_object('LDAP', '/bmc/kepler/AccountService/LDAP', '/bmc/kepler/AccountService/LDAP',
-        function(obj)
-            obj.ObjectName = 'LDAP_0'
-        end)
-    object_manage.create_object('Kerberos', '/bmc/kepler/AccountService/Kerberos',
-        '/bmc/kepler/AccountService/Kerberos', function(obj)
-            obj.ObjectName = 'Kerberos_0'
-        end)
-    object_manage.create_object('RemoteGroups', '/bmc/kepler/AccountService/RemoteGroups',
-        '/bmc/kepler/AccountService/RemoteGroups', function(obj)
-            obj.ObjectName = 'RemoteGroups_0'
-        end)
-    object_manage.create_object('CertificateAuthentication', '/bmc/kepler/AccountService/CertificateAuthentication',
-        '/bmc/kepler/AccountService/CertificateAuthentication', function(obj)
-            obj.ObjectName = 'CertificateAuthentication_0'
-        end)
 end
 
 return iam_service

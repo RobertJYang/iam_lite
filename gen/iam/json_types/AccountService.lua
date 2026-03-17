@@ -418,7 +418,8 @@ AccountService.interface = mdb.register_interface('bmc.kepler.AccountService', {
     SNMPv3TrapAccountLimitPolicy = {'y', {['emitsChangedSignal'] = 'true'}, false, 2},
     UserNamePasswordPrefixCompareEnabled = {'b', {['emitsChangedSignal'] = 'true'}, false, false},
     UserNamePasswordPrefixCompareLength = {'y', {['emitsChangedSignal'] = 'true'}, false, 4},
-    SNMPv3TrapAccountChangePolicy = {'y', {['emitsChangedSignal'] = 'true'}, false, 0}
+    SNMPv3TrapAccountChangePolicy = {'y', {['emitsChangedSignal'] = 'true'}, false, 0},
+    RequireChangePasswordAction = {'b', {['emitsChangedSignal'] = 'true'}, false, false}
 }, {
     ImportWeakPasswordDictionary = {'a{ss}s', 'u', TImportWeakPasswordDictionaryReq, TImportWeakPasswordDictionaryRsp},
     ExportWeakPasswordDictionary = {'a{ss}s', 'u', TExportWeakPasswordDictionaryReq, TExportWeakPasswordDictionaryRsp},
