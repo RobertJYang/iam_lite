@@ -39,6 +39,8 @@ local def_types = require 'class.types.types'
 ---@class SessionsTable: Table
 ---@field ValidateSsoClient FieldBase
 ---@field SsoEnabled FieldBase
+---@field AbsoluteSessionTimeoutEnabled FieldBase
+---@field AbsoluteSessionTimeout FieldBase
 ---@field Id FieldBase
 
 ---@class LDAPTable: Table
@@ -98,6 +100,11 @@ local def_types = require 'class.types.types'
 ---@field InterChassisValidation FieldBase
 ---@field Id FieldBase
 
+---@class InterChassisWhitelistTable: Table
+---@field Type FieldBase
+---@field Id FieldBase
+---@field Item FieldBase
+
 ---@class IamDBDatabase
 ---@field db DataBase
 ---@field select fun(db:DataBase, table: any, ...): SelectStatement
@@ -112,6 +119,7 @@ local def_types = require 'class.types.types'
 ---@field RemoteGroupsDB RemoteGroupsDBTable
 ---@field RemoteGroup RemoteGroupTable
 ---@field CertificateAuthentication CertificateAuthenticationTable
+---@field InterChassisWhitelist InterChassisWhitelistTable
 local IamDBDatabase = {}
 IamDBDatabase.__index = IamDBDatabase
 
@@ -148,7 +156,11 @@ function IamDBDatabase.new(path, datas)
     obj.Sessions = db:Table('t_sessions', {
         ValidateSsoClient = Col.BooleandField():cid(1):persistence_key('protect_power_off'):null():default(false),
         SsoEnabled = Col.BooleandField():cid(2):persistence_key('protect_power_off'):null():default(true),
-        Id = Col.IntegerField():cid(3):primary_key():persistence_key('protect_power_off'):max_length(32)
+        AbsoluteSessionTimeoutEnabled = Col.BooleandField():cid(3):persistence_key('protect_power_off'):null():default(
+            false),
+        AbsoluteSessionTimeout = Col.IntegerField():cid(4):persistence_key('protect_power_off'):null():max_length(32)
+            :default(86400),
+        Id = Col.IntegerField():cid(5):primary_key():persistence_key('protect_power_off'):max_length(32)
     }):create_if_not_exist(datas and datas['t_sessions'])
     obj.LDAP = db:Table('t_ldap', {
         Enabled = Col.BooleandField():cid(1):persistence_key('protect_power_off'):null():default(true),
@@ -208,6 +220,11 @@ function IamDBDatabase.new(path, datas)
         InterChassisValidation = Col.TextField():cid(4):persistence_key('protect_power_off'):null():default('\'LLDP\''),
         Id = Col.IntegerField():cid(5):primary_key():persistence_key('protect_power_off'):max_length(8)
     }):create_if_not_exist(datas and datas['t_certificate_authentication'])
+    obj.InterChassisWhitelist = db:Table('t_inter_chassis_whitelist', {
+        Type = Col.TextField():cid(1):primary_key():persistence_key('protect_power_off'),
+        Id = Col.IntegerField():cid(2):primary_key():persistence_key('protect_power_off'):max_length(8),
+        Item = Col.TextField():cid(3):persistence_key('protect_power_off'):null()
+    }):create_if_not_exist(datas and datas['t_inter_chassis_whitelist'])
 
     obj.tables = db.tables
     return setmetatable(obj, IamDBDatabase)

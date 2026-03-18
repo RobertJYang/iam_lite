@@ -72,6 +72,7 @@ local login_rule_cache = require 'domain.cache.login_rule_cache'
 local login_rule_cache_mdb = require 'interface.mdb.login_rule_cache_mdb'
 local ldap_config_ipmi = require 'interface.ipmi.ldap_config_ipmi'
 local reset = require 'mc.mdb.micro_component.reset'
+local inter_chassis_validator = require 'domain.inter_chassis_whitelist.inter_chassis_validator'
 
 local IamApp = Class(IamService)
 
@@ -220,7 +221,7 @@ end
 function IamApp:collection_garbage_init()
     skynet.fork_loop({ count = 0 }, function ()
         while true do
-            skynet.sleep(20 * 100)
+            skynet.sleep(2 * 60 * 100)
             collectgarbage('collect')
         end
     end)
@@ -271,13 +272,14 @@ function IamApp:service_authentication_init()
     self.remote_group_service = remote_group_service.new(self.db)
     self.remote_group_mdb = remote_group_mdb.new(self.bus)
     self.ldap_authentication = ldap_authentication.new(self.bus, self.db)
-    self.certificate_authentication = certificate_authentication.new(self.db)
+    self.inter_chassis_validator = inter_chassis_validator.new(self.db)
+    self.certificate_authentication = certificate_authentication.new(self.db, self.inter_chassis_validator)
     self.certificate_authentication_mdb = certificate_authentication_mdb.new(self.bus)
     self.access_service = access_service.new(self.authentication_service, self.certificate_authentication)
 end
 
 function IamApp:service_session_init()
-    self.session_service = SessionService.new(self.db)
+    self.session_service = SessionService.new(self.db, self.inter_chassis_validator)
     self.session_service:init()
     self.session_mdb = session_mdb.new(self.bus)
     self.session_mdb:regist_session_signals()
@@ -503,15 +505,11 @@ function IamApp:RegisterIpmiSessionCmd()
 
 end
 
-function IamApp:register_rpc_methods()
+function IamApp:register_session_rpc_methods()
     self:ImplSessionSessionSessionDelete(operation_logger.proxy(function(obj, ctx, ...)
         local session_id = obj.values.SessionId
         return self.sessions_mdb:delete_session(ctx, session_id, ...)
     end, 'DeleteSession'))
-
-    self:ImplAuthenticationAuthenticationAuthenticate(operation_logger.proxy(function(obj, ...)
-        return self.authentication_mdb:authenticate(...)
-    end, 'Authenticate'))
     self:ImplSessionsSessionsNewSession(operation_logger.proxy(function(obj, ...)
         return self.sessions_mdb:new_session(...)
     end, 'NewSession'))
@@ -542,6 +540,20 @@ function IamApp:register_rpc_methods()
     self:ImplSessionsSessionsSetKvmKey(operation_logger.proxy(function(obj, ctx, ...)
         return self.sessions_mdb:set_kvm_key(ctx, ...)
     end, 'SetKvmKey'))
+    self:ImplSessionsSessionsDeleteAllSessions(operation_logger.proxy(function(obj, ctx, session_type, logout_type)
+        logout_type = IamEnum.SessionLogoutType.new(logout_type)
+        session_type = IamEnum.SessionType.new(session_type)
+        return self.session_service:delete_all_session(ctx, logout_type, session_type, IamEnum.IpType.All)
+    end, 'DeleteAllSessions'))
+    self:ImplSessionsSessionsNewSessionByCert(operation_logger.proxy(function(obj, ctx, ...)
+        return self.session_service:new_session_by_cert(ctx, ...)
+    end, 'MutualLogin'))
+end
+
+function IamApp:register_rpc_methods()
+    self:ImplAuthenticationAuthenticationAuthenticate(operation_logger.proxy(function(obj, ...)
+        return self.authentication_mdb:authenticate(...)
+    end, 'Authenticate'))
     -- 设置LDAP域控制器绑定密码
     self:ImplLDAPControllerLDAPControllerSetBindDnPassword(operation_logger.proxy(function(obj, ctx, ...)
         local controller_id = string.match(obj.path, "/bmc/kepler/AccountService/LDAP/LDAPController/(%d+)")
@@ -563,14 +575,10 @@ function IamApp:register_rpc_methods()
     self:ImplKerberosKerberosImportKeyTable(operation_logger.proxy(function(obj, ctx, ...)
         return self.kerberos_config_mdb:import_key_table(...)
     end, 'ImportKeyTable'))
-    self:ImplSessionsSessionsDeleteAllSessions(operation_logger.proxy(function(obj, ctx, session_type, logout_type)
-        logout_type = IamEnum.SessionLogoutType.new(logout_type)
-        session_type = IamEnum.SessionType.new(session_type)
-        return self.session_service:delete_all_session(ctx, logout_type, session_type, IamEnum.IpType.All)
-    end, 'DeleteAllSessions'))
-    self:ImplSessionsSessionsNewSessionByCert(operation_logger.proxy(function(obj, ctx, ...)
-        return self.session_service:new_session_by_cert(ctx, ...)
-    end, 'MutualLogin'))
+    self:ImplCertificateAuthenticationCertificateAuthenticationManageInterChassisWhitelist(operation_logger.proxy(function(obj, ctx, ...)
+        return self.certificate_authentication:manage_inter_chassis_whitelist(ctx, ...)
+    end, 'ManageInterChassisWhitelist'))
+    self:register_session_rpc_methods()
 end
 
 -- 以下是RPC接口

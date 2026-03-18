@@ -39,6 +39,7 @@ local FruCtrl = require 'iam.json_types.FruCtrl'
 local ManagerAccounts = require 'iam.json_types.ManagerAccounts'
 local ManagerAccount = require 'iam.json_types.ManagerAccount'
 local AccountService = require 'iam.json_types.AccountService'
+local AccountPolicy = require 'iam.json_types.AccountPolicy'
 local Role = require 'iam.json_types.Role'
 local Rule = require 'iam.json_types.Rule'
 local LocalAccountAuthN = require 'iam.json_types.LocalAccountAuthN'
@@ -393,6 +394,46 @@ function iam_client:OnAccountServiceInterfacesRemoved(cb)
     local path_namespace = '/bmc/kepler/AccountService'
     self.signal_slots[#self.signal_slots + 1] = subscribe_signal.on_interfaces_removed(self:get_bus(), path_namespace,
         cb, 'bmc.kepler.AccountService')
+end
+
+function iam_client:GetAccountPolicyAccountPolicyObject(path_params)
+    return mdb.try_get_object(self:get_bus(),
+        path_params and ('/bmc/kepler/AccountService/AccountPolicies/' .. path_params['AccountType']) or
+            '/bmc/kepler/AccountService/AccountPolicies/:AccountType', 'bmc.kepler.AccountService.AccountPolicy')
+end
+
+function iam_client:GetAccountPolicyObjects()
+    return get_non_virtual_interface_objects(self:get_bus(), 'bmc.kepler.AccountService.AccountPolicy', true,
+        {'/bmc/kepler/AccountService/AccountPolicies/:AccountType'})
+end
+
+function iam_client:ForeachAccountPolicyObjects(cb)
+    return foreach_non_virtual_interface_objects(self:get_bus(), 'bmc.kepler.AccountService.AccountPolicy', cb, true,
+        {'/bmc/kepler/AccountService/AccountPolicies/:AccountType'})
+end
+
+function iam_client:OnAccountPolicyPropertiesChanged(cb, path_params)
+    local path_namespace =
+        path_params and ('/bmc/kepler/AccountService/AccountPolicies/' .. path_params['AccountType']) or
+            '/bmc/kepler/AccountService/AccountPolicies/:AccountType'
+    self.signal_slots[#self.signal_slots + 1] = subscribe_signal.on_properties_changed(self:get_bus(), path_namespace,
+        cb, 'bmc.kepler.AccountService.AccountPolicy', {'Visible'})
+end
+
+function iam_client:OnAccountPolicyInterfacesAdded(cb, path_params)
+    local path_namespace =
+        path_params and ('/bmc/kepler/AccountService/AccountPolicies/' .. path_params['AccountType']) or
+            '/bmc/kepler/AccountService/AccountPolicies/:AccountType'
+    self.signal_slots[#self.signal_slots + 1] = subscribe_signal.on_interfaces_added(self:get_bus(), path_namespace, cb,
+        'bmc.kepler.AccountService.AccountPolicy')
+end
+
+function iam_client:OnAccountPolicyInterfacesRemoved(cb, path_params)
+    local path_namespace =
+        path_params and ('/bmc/kepler/AccountService/AccountPolicies/' .. path_params['AccountType']) or
+            '/bmc/kepler/AccountService/AccountPolicies/:AccountType'
+    self.signal_slots[#self.signal_slots + 1] = subscribe_signal.on_interfaces_removed(self:get_bus(), path_namespace,
+        cb, 'bmc.kepler.AccountService.AccountPolicy')
 end
 
 function iam_client:GetRoleRoleObject(path_params)

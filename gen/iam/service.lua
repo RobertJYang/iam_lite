@@ -317,6 +317,30 @@ end
 
 function iam_service:init()
     iam_service.super.init(self)
+    object_manage.create_object('Authentication', '/bmc/kepler/AccountService/Authentication',
+        '/bmc/kepler/AccountService/Authentication', function(obj)
+            obj.ObjectName = 'Authentication_0'
+        end)
+    object_manage.create_object('Sessions', '/bmc/kepler/SessionService/Sessions',
+        '/bmc/kepler/SessionService/Sessions', function(obj)
+            obj.ObjectName = 'Sessions_0'
+        end)
+    object_manage.create_object('LDAP', '/bmc/kepler/AccountService/LDAP',
+        '/bmc/kepler/AccountService/LDAP', function(obj)
+            obj.ObjectName = 'LDAP_0'
+        end)
+    object_manage.create_object('Kerberos', '/bmc/kepler/AccountService/Kerberos',
+        '/bmc/kepler/AccountService/Kerberos', function(obj)
+            obj.ObjectName = 'Kerberos_0'
+        end)
+    object_manage.create_object('RemoteGroups', '/bmc/kepler/AccountService/RemoteGroups',
+        '/bmc/kepler/AccountService/RemoteGroups', function(obj)
+            obj.ObjectName = 'RemoteGroups_0'
+        end)
+    object_manage.create_object('CertificateAuthentication', '/bmc/kepler/AccountService/CertificateAuthentication',
+        '/bmc/kepler/AccountService/CertificateAuthentication', function(obj)
+            obj.ObjectName = 'CertificateAuthentication_0'
+        end)
 end
 
 return iam_service

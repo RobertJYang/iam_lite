@@ -26,6 +26,7 @@ function orm_classes.init(db)
     orm_classes.RemoteGroupsDB = c_object('RemoteGroupsDB')
     orm_classes.RemoteGroup = c_object('RemoteGroup')
     orm_classes.CertificateAuthentication = c_object('CertificateAuthentication')
+    orm_classes.InterChassisWhitelist = c_object('InterChassisWhitelist')
 end
 
 return orm_classes

@@ -288,6 +288,26 @@
                         "usage": [
                             "PoweroffPer"
                         ]
+                    },
+                    "AbsoluteSessionTimeoutEnabled": {
+                        "privilege": {
+                            "read": ["ReadOnly"],
+                            "write": ["BasicSetting"]
+                        },
+                        "default": false,
+                        "usage": [
+                            "PoweroffPer"
+                        ]
+                    },
+                    "AbsoluteSessionTimeout": {
+                        "privilege": {
+                            "read": ["ReadOnly"],
+                            "write": ["BasicSetting"]
+                        },
+                        "default": 86400,
+                        "usage": [
+                            "PoweroffPer"
+                        ]
                     }
                 },
                 "methods": {
@@ -822,6 +842,11 @@
                             "PoweroffPer"
                         ]
                     }
+                },
+                "methods": {
+                    "ManageInterChassisWhitelist": {
+                        "privilege": ["UserMgmt"]
+                    }
                 }
             }
         },
@@ -835,5 +860,33 @@
                 "description": "因持久化需要而添加，无实际作用，CertificateAuthentication仅有一条数据"
             }
         }
-    }
+    },
+    "InterChassisWhitelist": {
+            "tableName": "t_inter_chassis_whitelist",
+            "properties": {
+                "Type": {
+                    "baseType": "String",
+                    "primaryKey": true,
+                    "usage": [
+                        "PoweroffPer"
+                    ],
+                    "description": "白名单类型"
+                },
+                "Id": {
+                    "baseType": "U8",
+                    "primaryKey": true,
+                    "usage": [
+                        "PoweroffPer"
+                    ],
+                    "description": "白名单ID"
+                },
+                "Item": {
+                    "baseType": "String",
+                    "usage": [
+                        "PoweroffPer"
+                    ],
+                    "description": "白名单"
+                }
+            }
+        }
 }

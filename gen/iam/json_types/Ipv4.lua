@@ -411,7 +411,8 @@ Ipv4.interface = mdb.register_interface('bmc.kepler.Managers.EthernetInterfaces.
     BackupIpAddr = {'s', nil, false, nil},
     SubnetMask = {'s', nil, true, nil},
     BackupSubnetMask = {'s', nil, false, nil},
-    DefaultGateway = {'s', nil, true, nil}
+    DefaultGateway = {'s', nil, true, nil},
+    LoopbackIpAddr = {'s', {['emitsChangedSignal'] = 'true'}, true, nil}
 }, {
     SetIpMaskGateway = {'a{ss}sss', 's', TSetIpMaskGatewayReq, TSetIpMaskGatewayRsp},
     SetIpAddr = {'a{ss}ss', 'b', TSetIpAddrReq, TSetIpAddrRsp},
