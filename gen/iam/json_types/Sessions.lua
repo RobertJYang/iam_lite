@@ -44,6 +44,106 @@ EOccupationMode.Exclusive = EOccupationMode.new(1)
 
 Sessions.OccupationMode = EOccupationMode
 
+---@class Sessions.AbsoluteSessionTimeout
+---@field AbsoluteSessionTimeout integer
+local TAbsoluteSessionTimeout = {}
+TAbsoluteSessionTimeout.__index = TAbsoluteSessionTimeout
+TAbsoluteSessionTimeout.group = {}
+
+local function TAbsoluteSessionTimeout_from_obj(obj)
+    return setmetatable(obj, TAbsoluteSessionTimeout)
+end
+
+function TAbsoluteSessionTimeout.new(AbsoluteSessionTimeout)
+    return TAbsoluteSessionTimeout_from_obj({AbsoluteSessionTimeout = AbsoluteSessionTimeout or 86400})
+end
+---@param obj Sessions.AbsoluteSessionTimeout
+function TAbsoluteSessionTimeout:init_from_obj(obj)
+    self.AbsoluteSessionTimeout = obj.AbsoluteSessionTimeout or 86400
+end
+
+function TAbsoluteSessionTimeout:remove_error_props(errs, obj)
+    utils.remove_obj_error_property(obj, errs, TAbsoluteSessionTimeout.group)
+end
+
+TAbsoluteSessionTimeout.from_obj = TAbsoluteSessionTimeout_from_obj
+
+TAbsoluteSessionTimeout.proto_property = {'AbsoluteSessionTimeout'}
+
+TAbsoluteSessionTimeout.default = {0}
+
+TAbsoluteSessionTimeout.struct = {{name = 'AbsoluteSessionTimeout', is_array = false, struct = nil}}
+
+function TAbsoluteSessionTimeout:validate(prefix, errs, need_convert)
+    prefix = prefix or ''
+
+    validate.Optional(prefix .. 'AbsoluteSessionTimeout', self.AbsoluteSessionTimeout, 'uint32', false, errs,
+        need_convert)
+
+    if self.AbsoluteSessionTimeout ~= nil then
+        validate.ranges(prefix .. 'AbsoluteSessionTimeout', self.AbsoluteSessionTimeout, 30, 86400, errs, need_convert)
+    end
+
+    TAbsoluteSessionTimeout:remove_error_props(errs, self)
+    validate.CheckUnknowProperty(self, TAbsoluteSessionTimeout.proto_property, errs, need_convert)
+    return self
+end
+
+function TAbsoluteSessionTimeout:unpack(_)
+    return self.AbsoluteSessionTimeout
+end
+
+Sessions.AbsoluteSessionTimeout = TAbsoluteSessionTimeout
+
+---@class Sessions.AbsoluteSessionTimeoutEnabled
+---@field AbsoluteSessionTimeoutEnabled boolean
+local TAbsoluteSessionTimeoutEnabled = {}
+TAbsoluteSessionTimeoutEnabled.__index = TAbsoluteSessionTimeoutEnabled
+TAbsoluteSessionTimeoutEnabled.group = {}
+
+local function TAbsoluteSessionTimeoutEnabled_from_obj(obj)
+    return setmetatable(obj, TAbsoluteSessionTimeoutEnabled)
+end
+
+function TAbsoluteSessionTimeoutEnabled.new(AbsoluteSessionTimeoutEnabled)
+    return TAbsoluteSessionTimeoutEnabled_from_obj({
+        AbsoluteSessionTimeoutEnabled = AbsoluteSessionTimeoutEnabled or false
+    })
+end
+---@param obj Sessions.AbsoluteSessionTimeoutEnabled
+function TAbsoluteSessionTimeoutEnabled:init_from_obj(obj)
+    self.AbsoluteSessionTimeoutEnabled = obj.AbsoluteSessionTimeoutEnabled or false
+end
+
+function TAbsoluteSessionTimeoutEnabled:remove_error_props(errs, obj)
+    utils.remove_obj_error_property(obj, errs, TAbsoluteSessionTimeoutEnabled.group)
+end
+
+TAbsoluteSessionTimeoutEnabled.from_obj = TAbsoluteSessionTimeoutEnabled_from_obj
+
+TAbsoluteSessionTimeoutEnabled.proto_property = {'AbsoluteSessionTimeoutEnabled'}
+
+TAbsoluteSessionTimeoutEnabled.default = {false}
+
+TAbsoluteSessionTimeoutEnabled.struct = {{name = 'AbsoluteSessionTimeoutEnabled', is_array = false, struct = nil}}
+
+function TAbsoluteSessionTimeoutEnabled:validate(prefix, errs, need_convert)
+    prefix = prefix or ''
+
+    validate.Optional(prefix .. 'AbsoluteSessionTimeoutEnabled', self.AbsoluteSessionTimeoutEnabled, 'bool', false,
+        errs, need_convert)
+
+    TAbsoluteSessionTimeoutEnabled:remove_error_props(errs, self)
+    validate.CheckUnknowProperty(self, TAbsoluteSessionTimeoutEnabled.proto_property, errs, need_convert)
+    return self
+end
+
+function TAbsoluteSessionTimeoutEnabled:unpack(_)
+    return self.AbsoluteSessionTimeoutEnabled
+end
+
+Sessions.AbsoluteSessionTimeoutEnabled = TAbsoluteSessionTimeoutEnabled
+
 ---@class Sessions.SsoEnabled
 ---@field SsoEnabled boolean
 local TSsoEnabled = {}
@@ -1509,7 +1609,9 @@ Sessions.GetCLISessionListRsp = TGetCLISessionListRsp
 
 Sessions.interface = mdb.register_interface('bmc.kepler.SessionService.Sessions', {
     ValidateSsoClient = {'b', nil, false, false},
-    SsoEnabled = {'b', {'EMIT_CHANGE'}, false, true}
+    SsoEnabled = {'b', {'EMIT_CHANGE'}, false, true},
+    AbsoluteSessionTimeoutEnabled = {'b', {'EMIT_CHANGE'}, false, false},
+    AbsoluteSessionTimeout = {'u', {'EMIT_CHANGE'}, false, 86400}
 }, {
     NewSession = {'a{ss}sayyssa{ss}', 'sss', TNewSessionReq, TNewSessionRsp},
     NewRemoteConsoleSession = {'a{ss}syy', 'ss', TNewRemoteConsoleSessionReq, TNewRemoteConsoleSessionRsp},

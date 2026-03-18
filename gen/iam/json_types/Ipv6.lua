@@ -317,7 +317,8 @@ Ipv6.interface = mdb.register_interface('bmc.kepler.Managers.EthernetInterfaces.
     IpAddr = {'s', nil, true, nil},
     PrefixLength = {'i', nil, true, nil},
     Scope = {'s', {['emitsChangedSignal'] = 'false'}, true, nil},
-    DefaultGateway = {'s', nil, true, nil}
+    DefaultGateway = {'s', nil, true, nil},
+    LoopbackIpAddr = {'s', {['emitsChangedSignal'] = 'true'}, true, nil}
 }, {
     SetIpv6PrefixGateway = {'a{ss}sis', 's', TSetIpv6PrefixGatewayReq, TSetIpv6PrefixGatewayRsp},
     SetIpAddr = {'a{ss}si', 'b', TSetIpAddrReq, TSetIpAddrRsp},

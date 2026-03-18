@@ -25,6 +25,7 @@ local kerberos_class_types = require 'class.types.Kerberos'
 local remote_groups_db_class_types = require 'class.types.RemoteGroupsDB'
 local remote_group_class_types = require 'class.types.RemoteGroup'
 local certificate_authentication_class_types = require 'class.types.CertificateAuthentication'
+local inter_chassis_whitelist_class_types = require 'class.types.InterChassisWhitelist'
 local session_service_intf_types = require 'iam.json_types.SessionService'
 local properties_intf_types = require 'mdb.bmc.kepler.Object.PropertiesInterface'
 local session_intf_types = require 'iam.json_types.Session'
@@ -532,6 +533,26 @@ local Sessions = {
                 ['privilege'] = {['read'] = {'ReadOnly'}, ['write'] = {'SecurityMgmt'}},
                 ['default'] = true,
                 ['validator'] = sessions_intf_types.SsoEnabled
+            },
+            ['AbsoluteSessionTimeoutEnabled'] = {
+                ['baseType'] = 'Boolean',
+                ['readOnly'] = false,
+                ['default'] = false,
+                ['options'] = {['emitsChangedSignal'] = 'true'},
+                ['usage'] = {'PoweroffPer'},
+                ['privilege'] = {['read'] = {'ReadOnly'}, ['write'] = {'BasicSetting'}},
+                ['validator'] = sessions_intf_types.AbsoluteSessionTimeoutEnabled
+            },
+            ['AbsoluteSessionTimeout'] = {
+                ['baseType'] = 'U32',
+                ['readOnly'] = false,
+                ['default'] = 86400,
+                ['minimum'] = 30,
+                ['maximum'] = 86400,
+                ['options'] = {['emitsChangedSignal'] = 'true'},
+                ['usage'] = {'PoweroffPer'},
+                ['privilege'] = {['read'] = {'ReadOnly'}, ['write'] = {'BasicSetting'}},
+                ['validator'] = sessions_intf_types.AbsoluteSessionTimeout
             }
         },
         ['bmc.kepler.Object.Properties'] = mdb.OBJECT_PROPERTIES_INTERFACE_PROP_CONFIGS
@@ -659,12 +680,22 @@ local Sessions = {
     ['mdb_classes'] = mdb.get_class_obj('/bmc/kepler/SessionService/Sessions'),
     ['new_mdb_objects'] = mdb.new_objects_builder({
         ['bmc.kepler.SessionService.Sessions'] = {
-            ['property_defaults'] = {['ValidateSsoClient'] = false, ['SsoEnabled'] = true},
+            ['property_defaults'] = {
+                ['ValidateSsoClient'] = false,
+                ['SsoEnabled'] = true,
+                ['AbsoluteSessionTimeoutEnabled'] = false,
+                ['AbsoluteSessionTimeout'] = 86400
+            },
             ['privileges'] = {
                 ['path'] = privilege.ReadOnly,
                 ['props'] = {
                     ['ValidateSsoClient'] = {['read'] = privilege.ReadOnly, ['write'] = privilege.SecurityMgmt},
-                    ['SsoEnabled'] = {['read'] = privilege.ReadOnly, ['write'] = privilege.SecurityMgmt}
+                    ['SsoEnabled'] = {['read'] = privilege.ReadOnly, ['write'] = privilege.SecurityMgmt},
+                    ['AbsoluteSessionTimeoutEnabled'] = {
+                        ['read'] = privilege.ReadOnly,
+                        ['write'] = privilege.BasicSetting
+                    },
+                    ['AbsoluteSessionTimeout'] = {['read'] = privilege.ReadOnly, ['write'] = privilege.BasicSetting}
                 },
                 ['methods'] = {
                     ['NewSession'] = privilege.ConfigureSelf,
@@ -1325,7 +1356,8 @@ local CertificateAuthentication = {
                     {['baseType'] = 'String', ['enum'] = {'IP'}, ['param'] = 'Type'},
                     {['baseType'] = 'String', ['maxLength'] = 500, ['param'] = 'Item'}
                 },
-                ['rsp'] = {{['baseType'] = 'String[]', ['param'] = 'List'}}
+                ['rsp'] = {{['baseType'] = 'String[]', ['param'] = 'List'}},
+                ['privilege'] = {'UserMgmt'}
             }
         }
     },
@@ -1345,7 +1377,8 @@ local CertificateAuthentication = {
                     ['OCSPEnabled'] = {['read'] = privilege.ReadOnly, ['write'] = privilege.UserMgmt},
                     ['InterChassisAuthEnabled'] = {['read'] = privilege.ReadOnly, ['write'] = privilege.UserMgmt},
                     ['InterChassisValidation'] = {['read'] = privilege.ReadOnly, ['write'] = privilege.UserMgmt}
-                }
+                },
+                ['methods'] = {['ManageInterChassisWhitelist'] = privilege.UserMgmt}
             },
             ['interface_types'] = certificate_authentication_intf_types
         },
@@ -1359,6 +1392,34 @@ local CertificateAuthentication = {
             ['interface_types'] = properties_intf_types
         }
     })
+}
+
+local InterChassisWhitelist = {
+    ['table_name'] = 't_inter_chassis_whitelist',
+    ['prop_configs'] = {
+        ['Type'] = {
+            ['baseType'] = 'String',
+            ['primaryKey'] = true,
+            ['usage'] = {'PoweroffPer'},
+            ['validator'] = inter_chassis_whitelist_class_types.Type
+        },
+        ['Id'] = {
+            ['baseType'] = 'U8',
+            ['primaryKey'] = true,
+            ['usage'] = {'PoweroffPer'},
+            ['validator'] = inter_chassis_whitelist_class_types.Id
+        },
+        ['Item'] = {
+            ['baseType'] = 'String',
+            ['usage'] = {'PoweroffPer'},
+            ['validator'] = inter_chassis_whitelist_class_types.Item
+        }
+    },
+    ['default_props'] = {
+        ['Type'] = inter_chassis_whitelist_class_types.Type.default[1],
+        ['Id'] = inter_chassis_whitelist_class_types.Id.default[1],
+        ['Item'] = inter_chassis_whitelist_class_types.Item.default[1]
+    }
 }
 
 local M = {}
@@ -1375,6 +1436,7 @@ function M.init(bus)
     class('RemoteGroupsDB', RemoteGroupsDB):set_bus(bus)
     class('RemoteGroup', RemoteGroup):set_bus(bus)
     class('CertificateAuthentication', CertificateAuthentication):set_bus(bus)
+    class('InterChassisWhitelist', InterChassisWhitelist):set_bus(bus)
 end
 
 -- The callback needs to be registered during app initialization
